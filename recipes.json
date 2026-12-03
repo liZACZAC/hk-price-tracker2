@@ -1,0 +1,2568 @@
+[
+  {
+    "dish": "薯仔炆雞翼",
+    "aliases": [
+      "土豆炆雞翼",
+      "馬鈴薯炆雞翼",
+      "薯仔燜雞翼"
+    ],
+    "summary": "經典港式家常菜（2-3人份），雞翼先煎香再與薯仔及蠔油生抽燜煮入味",
+    "items": [
+      {
+        "ingredient": "雞翼",
+        "type": "主食材",
+        "amount": "約 500g (10-12隻)",
+        "default_checked": true,
+        "keywords": [
+          "雞翼",
+          "雞中翼"
+        ]
+      },
+      {
+        "ingredient": "薯仔",
+        "type": "主食材",
+        "amount": "2-3 個 (去皮切塊)",
+        "default_checked": true,
+        "keywords": [
+          "薯仔",
+          "馬鈴薯"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3-4 瓣爆香",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      },
+      {
+        "ingredient": "砂糖",
+        "type": "調味料",
+        "amount": "1 茶匙",
+        "default_checked": false,
+        "keywords": [
+          "砂糖",
+          "幼砂糖"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "番茄炒蛋",
+    "aliases": [
+      "蕃茄炒蛋",
+      "西紅柿炒蛋"
+    ],
+    "summary": "快手營養家常菜（2-3人份），滑蛋分兩次下鍋，配酸甜番茄汁撈飯一流",
+    "items": [
+      {
+        "ingredient": "番茄",
+        "type": "主食材",
+        "amount": "3-4 個",
+        "default_checked": true,
+        "keywords": [
+          "番茄",
+          "蕃茄"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "4-5 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋",
+          "鮮蛋"
+        ]
+      },
+      {
+        "ingredient": "番茄醬",
+        "type": "調味料",
+        "amount": "1 湯匙提鮮",
+        "default_checked": false,
+        "keywords": [
+          "番茄醬",
+          "茄汁"
+        ]
+      },
+      {
+        "ingredient": "砂糖",
+        "type": "調味料",
+        "amount": "1-2 茶匙中和酸味",
+        "default_checked": false,
+        "keywords": [
+          "砂糖",
+          "幼砂糖"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "半茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "洋蔥豬扒",
+    "aliases": [
+      "洋葱豬扒",
+      "洋蔥煎豬扒"
+    ],
+    "summary": "茶餐廳經典碟頭飯配菜（2-3人份），豬扒拍鬆醃製後煎至金黃，配焦香洋蔥汁",
+    "items": [
+      {
+        "ingredient": "豬扒",
+        "type": "主食材",
+        "amount": "3-4 塊 (約450g)",
+        "default_checked": true,
+        "keywords": [
+          "豬扒"
+        ]
+      },
+      {
+        "ingredient": "洋蔥",
+        "type": "主食材",
+        "amount": "1.5 個 (切絲)",
+        "default_checked": true,
+        "keywords": [
+          "洋蔥"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "1 湯匙醃肉及埋芡",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      },
+      {
+        "ingredient": "番茄醬",
+        "type": "調味料",
+        "amount": "1.5 湯匙調汁",
+        "default_checked": false,
+        "keywords": [
+          "番茄醬",
+          "茄汁"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "麻婆豆腐",
+    "aliases": [
+      "川味麻婆豆腐"
+    ],
+    "summary": "經典下飯菜（2-3人份），滑豆腐配合免治豬肉與豆瓣醬炒出紅油",
+    "items": [
+      {
+        "ingredient": "豆腐",
+        "type": "主食材",
+        "amount": "2 盒 (切粒)",
+        "default_checked": true,
+        "keywords": [
+          "豆腐"
+        ]
+      },
+      {
+        "ingredient": "免治豬肉",
+        "type": "主食材",
+        "amount": "150g",
+        "default_checked": true,
+        "keywords": [
+          "免治豬肉",
+          "豬肉碎"
+        ]
+      },
+      {
+        "ingredient": "豆瓣醬",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "豆瓣醬"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣切末",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "1 湯匙勾芡",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "西蘭花炒牛肉",
+    "aliases": [
+      "西蘭花炒牛柳",
+      "西兰花炒牛肉"
+    ],
+    "summary": "健康高蛋白家常菜（2-3人份），西蘭花先焯水保持翠綠爽脆，配嫩滑牛肉片",
+    "items": [
+      {
+        "ingredient": "牛肉",
+        "type": "主食材",
+        "amount": "約 300g (切片)",
+        "default_checked": true,
+        "keywords": [
+          "牛肉",
+          "牛柳",
+          "肥牛"
+        ]
+      },
+      {
+        "ingredient": "西蘭花",
+        "type": "主食材",
+        "amount": "1 棵 (切小朵)",
+        "default_checked": true,
+        "keywords": [
+          "西蘭花"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣切片",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1 湯匙醃牛肉",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "蒸水蛋",
+    "aliases": [
+      "肉碎蒸水蛋",
+      "蛤蜊蒸水蛋",
+      "瑤柱蒸水蛋"
+    ],
+    "summary": "滑溜零毛孔蒸水蛋（2-3人份），蛋液與溫水比例 1:1.5 過篩中火蒸8分鐘",
+    "items": [
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "4 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋",
+          "鮮蛋"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1 湯匙淋面",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "1/3 茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      },
+      {
+        "ingredient": "麻油",
+        "type": "調味料",
+        "amount": "數滴提香",
+        "default_checked": false,
+        "keywords": [
+          "麻油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "蒜蓉炒菜心",
+    "aliases": [
+      "清炒菜心",
+      "白灼菜心"
+    ],
+    "summary": "港式餐桌必備時蔬（2-3人份），猛火快炒保留菜心清甜爽口",
+    "items": [
+      {
+        "ingredient": "菜心",
+        "type": "主食材",
+        "amount": "約 600g (1斤)",
+        "default_checked": true,
+        "keywords": [
+          "菜心"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "4 瓣拍扁",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1 湯匙 (可選)",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "半茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "咖喱牛腩",
+    "aliases": [
+      "咖哩牛腩",
+      "薯仔咖喱牛腩"
+    ],
+    "summary": "濃郁惹味港式咖喱（3-4人份），牛腩慢火燜軟後加入薯仔與咖喱醬同煮",
+    "items": [
+      {
+        "ingredient": "牛腩",
+        "type": "主食材",
+        "amount": "約 600g",
+        "default_checked": true,
+        "keywords": [
+          "牛腩",
+          "牛肉"
+        ]
+      },
+      {
+        "ingredient": "薯仔",
+        "type": "主食材",
+        "amount": "3 個 (切大塊)",
+        "default_checked": true,
+        "keywords": [
+          "薯仔"
+        ]
+      },
+      {
+        "ingredient": "洋蔥",
+        "type": "主食材",
+        "amount": "1 個",
+        "default_checked": true,
+        "keywords": [
+          "洋蔥"
+        ]
+      },
+      {
+        "ingredient": "咖喱醬",
+        "type": "調味料",
+        "amount": "3-4 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "咖喱",
+          "咖哩"
+        ]
+      },
+      {
+        "ingredient": "椰漿",
+        "type": "調味料",
+        "amount": "100ml 增香",
+        "default_checked": true,
+        "keywords": [
+          "椰漿",
+          "椰奶"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "可樂雞翼",
+    "aliases": [
+      "可口可樂雞翼"
+    ],
+    "summary": "小朋友最愛快手菜（2-3人份），雞翼煎至兩面金黃後倒入可樂與生抽收汁",
+    "items": [
+      {
+        "ingredient": "雞翼",
+        "type": "主食材",
+        "amount": "12 隻 (約500g)",
+        "default_checked": true,
+        "keywords": [
+          "雞翼",
+          "雞中翼"
+        ]
+      },
+      {
+        "ingredient": "可樂",
+        "type": "主食材",
+        "amount": "1 罐 (330ml)",
+        "default_checked": true,
+        "keywords": [
+          "可樂",
+          "可口可樂"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "老抽",
+        "type": "調味料",
+        "amount": "1 茶匙上色",
+        "default_checked": false,
+        "keywords": [
+          "老抽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "鼓汁蒸排骨",
+    "aliases": [
+      "豉汁蒸排骨",
+      "蒜蓉豉汁蒸排骨"
+    ],
+    "summary": "酒樓點心級家常菜（2-3人份），排骨沖洗去血水後以豆豉蒜蓉生粉醃製大火蒸15分鐘",
+    "items": [
+      {
+        "ingredient": "排骨",
+        "type": "主食材",
+        "amount": "約 450g (斬件)",
+        "default_checked": true,
+        "keywords": [
+          "排骨",
+          "豬排骨"
+        ]
+      },
+      {
+        "ingredient": "豆豉",
+        "type": "調味料",
+        "amount": "1.5 湯匙切碎",
+        "default_checked": true,
+        "keywords": [
+          "豆豉",
+          "豉汁"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "4 瓣剁蓉",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "1.5 湯匙鎖水",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "咕嚕肉",
+    "aliases": [
+      "菠蘿咕嚕肉",
+      "生炒骨"
+    ],
+    "summary": "酸甜開胃經典粵菜（2-3人份），梅頭肉炸至酥脆後配菠蘿、三色椒與茄汁快炒",
+    "items": [
+      {
+        "ingredient": "豬肉",
+        "type": "主食材",
+        "amount": "約 400g (梅頭肉切粒)",
+        "default_checked": true,
+        "keywords": [
+          "豬肉",
+          "梅頭",
+          "豬扒"
+        ]
+      },
+      {
+        "ingredient": "菠蘿",
+        "type": "主食材",
+        "amount": "1 罐 (切片)",
+        "default_checked": true,
+        "keywords": [
+          "菠蘿"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "1 隻掛漿",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      },
+      {
+        "ingredient": "番茄醬",
+        "type": "調味料",
+        "amount": "3 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "番茄醬",
+          "茄汁"
+        ]
+      },
+      {
+        "ingredient": "白醋",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "白醋",
+          "米醋"
+        ]
+      },
+      {
+        "ingredient": "砂糖",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "砂糖",
+          "幼砂糖"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "涼瓜炒牛肉",
+    "aliases": [
+      "苦瓜炒牛肉",
+      "豉汁涼瓜炒牛肉"
+    ],
+    "summary": "清熱下火家常小炒（2-3人份），涼瓜切薄片飛水去澀，配豆豉蒜蓉炒嫩牛肉",
+    "items": [
+      {
+        "ingredient": "牛肉",
+        "type": "主食材",
+        "amount": "300g",
+        "default_checked": true,
+        "keywords": [
+          "牛肉",
+          "牛柳"
+        ]
+      },
+      {
+        "ingredient": "涼瓜",
+        "type": "主食材",
+        "amount": "1 條 (去瓤切片)",
+        "default_checked": true,
+        "keywords": [
+          "涼瓜",
+          "苦瓜"
+        ]
+      },
+      {
+        "ingredient": "豆豉",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "豆豉"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "冬瓜滾肉片湯",
+    "aliases": [
+      "冬瓜肉片湯",
+      "夜香花冬瓜湯"
+    ],
+    "summary": "消暑清潤滾湯（3-4人份），15分鐘快手靚湯，湯清味甜",
+    "items": [
+      {
+        "ingredient": "冬瓜",
+        "type": "主食材",
+        "amount": "約 600g (切片)",
+        "default_checked": true,
+        "keywords": [
+          "冬瓜"
+        ]
+      },
+      {
+        "ingredient": "瘦肉",
+        "type": "主食材",
+        "amount": "200g (切片)",
+        "default_checked": true,
+        "keywords": [
+          "瘦肉",
+          "豬肉",
+          "豬扒"
+        ]
+      },
+      {
+        "ingredient": "生薑",
+        "type": "調味料",
+        "amount": "3 片驅寒",
+        "default_checked": false,
+        "keywords": [
+          "生薑",
+          "薑"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "1 茶匙調味",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "番茄薯仔滾魚湯",
+    "aliases": [
+      "番茄薯仔魚湯",
+      "蕃茄薯仔湯"
+    ],
+    "summary": "家庭經典奶白魚湯（3-4人份），煎香魚塊後沖入滾水與番茄薯仔同滾25分鐘",
+    "items": [
+      {
+        "ingredient": "番茄",
+        "type": "主食材",
+        "amount": "3 個 (切角)",
+        "default_checked": true,
+        "keywords": [
+          "番茄"
+        ]
+      },
+      {
+        "ingredient": "薯仔",
+        "type": "主食材",
+        "amount": "2 個 (切塊)",
+        "default_checked": true,
+        "keywords": [
+          "薯仔"
+        ]
+      },
+      {
+        "ingredient": "魚柳/鮮魚",
+        "type": "主食材",
+        "amount": "約 400g",
+        "default_checked": true,
+        "keywords": [
+          "魚",
+          "魚柳",
+          "鯇魚"
+        ]
+      },
+      {
+        "ingredient": "生薑",
+        "type": "調味料",
+        "amount": "4 片去腥",
+        "default_checked": false,
+        "keywords": [
+          "生薑",
+          "薑"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "1 茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "梅菜蒸肉餅",
+    "aliases": [
+      "馬蹄蒸肉餅",
+      "鹹蛋蒸肉餅",
+      "土魷蒸肉餅"
+    ],
+    "summary": "港式第一撈飯神器（2-3人份），免治豬肉順時針攪打起膠後鋪平蒸熟",
+    "items": [
+      {
+        "ingredient": "免治豬肉",
+        "type": "主食材",
+        "amount": "約 350g",
+        "default_checked": true,
+        "keywords": [
+          "免治豬肉",
+          "豬肉碎"
+        ]
+      },
+      {
+        "ingredient": "梅菜/鹹蛋",
+        "type": "主食材",
+        "amount": "適量切碎",
+        "default_checked": true,
+        "keywords": [
+          "梅菜",
+          "鹹蛋"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      },
+      {
+        "ingredient": "砂糖",
+        "type": "調味料",
+        "amount": "1 茶匙提鮮",
+        "default_checked": false,
+        "keywords": [
+          "砂糖",
+          "幼砂糖"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "魚香茄子煲",
+    "aliases": [
+      "魚香茄子",
+      "肉碎茄子"
+    ],
+    "summary": "惹味下飯煲仔菜（2-3人份），茄子走油後與免治豬肉、豆瓣醬及蒜蓉焖煮",
+    "items": [
+      {
+        "ingredient": "茄子",
+        "type": "主食材",
+        "amount": "2 條 (切長條)",
+        "default_checked": true,
+        "keywords": [
+          "茄子",
+          "矮瓜"
+        ]
+      },
+      {
+        "ingredient": "免治豬肉",
+        "type": "主食材",
+        "amount": "150g",
+        "default_checked": true,
+        "keywords": [
+          "免治豬肉",
+          "豬肉碎"
+        ]
+      },
+      {
+        "ingredient": "豆瓣醬",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "豆瓣醬"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "4 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "蝦仁炒蛋",
+    "aliases": [
+      "滑蛋蝦仁",
+      "鮮蝦炒蛋"
+    ],
+    "summary": "鮮甜嫩滑粵式小炒（2-3人份），蝦仁挑腸醃味拉油，拌入蛋漿慢火推滑",
+    "items": [
+      {
+        "ingredient": "蝦仁",
+        "type": "主食材",
+        "amount": "約 250g",
+        "default_checked": true,
+        "keywords": [
+          "蝦仁",
+          "急凍蝦",
+          "海蝦"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "5 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "半茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "1 茶匙醃蝦",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "粟米肉粒飯",
+    "aliases": [
+      "粟米斑塊",
+      "粟米肉粒"
+    ],
+    "summary": "茶餐廳經典招牌菜（2-3人份），香甜忌廉粟米蓉煮成金黃醬汁淋在肉粒上",
+    "items": [
+      {
+        "ingredient": "免治豬肉",
+        "type": "主食材",
+        "amount": "250g (或豬肉粒)",
+        "default_checked": true,
+        "keywords": [
+          "免治豬肉",
+          "豬肉"
+        ]
+      },
+      {
+        "ingredient": "忌廉粟米蓉",
+        "type": "主食材",
+        "amount": "1 罐 (418g)",
+        "default_checked": true,
+        "keywords": [
+          "粟米",
+          "忌廉粟米"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "1 隻打成蛋花",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "半茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "清蒸鯇魚",
+    "aliases": [
+      "清蒸魚",
+      "清蒸鱸魚",
+      "清蒸海上鮮"
+    ],
+    "summary": "原汁原味廣東蒸魚（2-3人份），水滾計時蒸8分鐘，倒去腥水淋上蒸魚豉油與熱油",
+    "items": [
+      {
+        "ingredient": "鮮魚/魚柳",
+        "type": "主食材",
+        "amount": "1 條 (約500g)",
+        "default_checked": true,
+        "keywords": [
+          "魚",
+          "鯇魚",
+          "鱸魚",
+          "魚柳"
+        ]
+      },
+      {
+        "ingredient": "蒸魚豉油",
+        "type": "調味料",
+        "amount": "2-3 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "蒸魚豉油",
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "生薑",
+        "type": "調味料",
+        "amount": "切絲鋪面",
+        "default_checked": false,
+        "keywords": [
+          "生薑",
+          "薑"
+        ]
+      },
+      {
+        "ingredient": "青蔥",
+        "type": "調味料",
+        "amount": "2 棵切絲",
+        "default_checked": false,
+        "keywords": [
+          "青蔥",
+          "蔥"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "乾炒牛河",
+    "aliases": [
+      "干炒牛河",
+      "豉油王炒麵"
+    ],
+    "summary": "考驗鑊氣的港式經典（2人份），河粉拆散後配嫩牛肉、芽菜與韭黃大火快炒",
+    "items": [
+      {
+        "ingredient": "河粉",
+        "type": "主食材",
+        "amount": "約 500g",
+        "default_checked": true,
+        "keywords": [
+          "河粉",
+          "沙河粉"
+        ]
+      },
+      {
+        "ingredient": "牛肉",
+        "type": "主食材",
+        "amount": "200g (切片)",
+        "default_checked": true,
+        "keywords": [
+          "牛肉",
+          "牛柳"
+        ]
+      },
+      {
+        "ingredient": "芽菜",
+        "type": "主食材",
+        "amount": "150g",
+        "default_checked": true,
+        "keywords": [
+          "芽菜",
+          "銀芽"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "老抽",
+        "type": "調味料",
+        "amount": "1 湯匙上色",
+        "default_checked": false,
+        "keywords": [
+          "老抽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "薑蔥炒蟹",
+    "aliases": [
+      "薑蔥霸王雞",
+      "薑蔥炒肉片"
+    ],
+    "summary": "香氣撲鼻粵式炒菜（2-3人份），大量薑片與蔥段爆香，鎖住肉汁鮮甜",
+    "items": [
+      {
+        "ingredient": "肉片/雞件",
+        "type": "主食材",
+        "amount": "450g",
+        "default_checked": true,
+        "keywords": [
+          "雞",
+          "豬肉",
+          "牛肉"
+        ]
+      },
+      {
+        "ingredient": "生薑",
+        "type": "調味料",
+        "amount": "1 大塊切片",
+        "default_checked": true,
+        "keywords": [
+          "生薑",
+          "薑"
+        ]
+      },
+      {
+        "ingredient": "青蔥",
+        "type": "調味料",
+        "amount": "4 棵切段",
+        "default_checked": true,
+        "keywords": [
+          "青蔥",
+          "蔥"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "蒜蓉粉絲蒸扇貝",
+    "aliases": [
+      "蒜蓉粉絲蒸蝦",
+      "蒜蓉粉絲蒸娃娃菜"
+    ],
+    "summary": "宴客級零失敗蒸菜（2-3人份），金銀蒜蓉鋪在泡軟粉絲與食材上大火蒸6分鐘",
+    "items": [
+      {
+        "ingredient": "粉絲",
+        "type": "主食材",
+        "amount": "2 小扎 (泡軟)",
+        "default_checked": true,
+        "keywords": [
+          "粉絲",
+          "龍口粉絲"
+        ]
+      },
+      {
+        "ingredient": "娃娃菜/海鮮",
+        "type": "主食材",
+        "amount": "1 包 (或鮮蝦/帶子)",
+        "default_checked": true,
+        "keywords": [
+          "娃娃菜",
+          "蝦",
+          "帶子"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "1 整個剁成蒜蓉",
+        "default_checked": true,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "蒸魚豉油",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蒸魚豉油",
+          "生抽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "荷蘭豆炒臘味",
+    "aliases": [
+      "荷蘭豆炒臘腸",
+      "西芹炒臘味"
+    ],
+    "summary": "秋冬經典廣東小炒（2-3人份），臘腸與潤腸釋出油脂炒香脆嫩荷蘭豆",
+    "items": [
+      {
+        "ingredient": "荷蘭豆",
+        "type": "主食材",
+        "amount": "300g (撕去老筋)",
+        "default_checked": true,
+        "keywords": [
+          "荷蘭豆",
+          "甜豆"
+        ]
+      },
+      {
+        "ingredient": "臘腸",
+        "type": "主食材",
+        "amount": "2 條 (斜切片)",
+        "default_checked": true,
+        "keywords": [
+          "臘腸",
+          "臘味"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "半茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "紫菜蛋花湯",
+    "aliases": [
+      "紫菜肉碎湯",
+      "番茄蛋花湯"
+    ],
+    "summary": "5分鐘超快手湯水（2-3人份），水滾放入紫菜煮開，關火淋入蛋液即成",
+    "items": [
+      {
+        "ingredient": "紫菜",
+        "type": "主食材",
+        "amount": "1 小包 (湯用紫菜)",
+        "default_checked": true,
+        "keywords": [
+          "紫菜"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "2 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "半茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      },
+      {
+        "ingredient": "麻油",
+        "type": "調味料",
+        "amount": "少許",
+        "default_checked": false,
+        "keywords": [
+          "麻油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "紅燒豆腐",
+    "aliases": [
+      "家常豆腐",
+      "肉末燒豆腐"
+    ],
+    "summary": "平價飽肚下飯菜（2-3人份），硬豆腐煎至兩面金黃吸滿濃郁蠔油醬汁",
+    "items": [
+      {
+        "ingredient": "豆腐",
+        "type": "主食材",
+        "amount": "2 盒 (硬豆腐切塊)",
+        "default_checked": true,
+        "keywords": [
+          "豆腐"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "青蔥",
+        "type": "調味料",
+        "amount": "1 棵切蔥花",
+        "default_checked": false,
+        "keywords": [
+          "青蔥",
+          "蔥"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "照燒雞扒",
+    "aliases": [
+      "日式照燒雞扒",
+      "蜜汁雞扒"
+    ],
+    "summary": "香甜嫩滑日式家常菜（2人份），雞扒皮朝下煎出雞油，倒入照燒汁收至濃稠",
+    "items": [
+      {
+        "ingredient": "雞扒",
+        "type": "主食材",
+        "amount": "2 塊 (無骨雞上脾)",
+        "default_checked": true,
+        "keywords": [
+          "雞扒",
+          "雞上脾",
+          "雞翼"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "砂糖/蜜糖",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "砂糖",
+          "蜜糖"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "白灼蝦",
+    "aliases": [
+      "白灼海蝦",
+      "薑蔥白灼蝦"
+    ],
+    "summary": "零油煙鮮甜海鮮（2-3人份），水滾下薑片蔥段與海蝦煮2分鐘即撈起蘸豉油",
+    "items": [
+      {
+        "ingredient": "海蝦/鮮蝦",
+        "type": "主食材",
+        "amount": "約 500g",
+        "default_checked": true,
+        "keywords": [
+          "蝦",
+          "海蝦",
+          "急凍蝦"
+        ]
+      },
+      {
+        "ingredient": "生薑",
+        "type": "調味料",
+        "amount": "4 片",
+        "default_checked": false,
+        "keywords": [
+          "生薑",
+          "薑"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "2 湯匙蘸點",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "金針雲耳蒸雞",
+    "aliases": [
+      "冬菇雲耳蒸雞",
+      "紅棗蒸雞"
+    ],
+    "summary": "健康原汁原味蒸菜（2-3人份），雞件吸滿雲耳爽脆與冬菇香氣",
+    "items": [
+      {
+        "ingredient": "雞件/雞翼",
+        "type": "主食材",
+        "amount": "450g",
+        "default_checked": true,
+        "keywords": [
+          "雞",
+          "雞翼",
+          "雞扒"
+        ]
+      },
+      {
+        "ingredient": "雲耳/冬菇",
+        "type": "主食材",
+        "amount": "適量泡發",
+        "default_checked": true,
+        "keywords": [
+          "雲耳",
+          "木耳",
+          "冬菇"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "餐蛋麵",
+    "aliases": [
+      "午餐肉煎蛋公仔麵",
+      "沙爹牛肉麵"
+    ],
+    "summary": "港式茶餐廳經典宵夜早餐（1-2人份），香煎厚切午餐肉配太陽蛋與出前一丁",
+    "items": [
+      {
+        "ingredient": "即食麵",
+        "type": "主食材",
+        "amount": "2 包 (出前一丁/公仔麵)",
+        "default_checked": true,
+        "keywords": [
+          "即食麵",
+          "出前一丁",
+          "公仔麵"
+        ]
+      },
+      {
+        "ingredient": "午餐肉",
+        "type": "主食材",
+        "amount": "1 罐",
+        "default_checked": true,
+        "keywords": [
+          "午餐肉"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "2 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "揚州炒飯",
+    "aliases": [
+      "叉燒蝦仁炒飯",
+      "蛋炒飯"
+    ],
+    "summary": "粒粒分明經典炒飯（2-3人份），隔夜冷飯配雞蛋、蝦仁、叉燒粒與青豆快炒",
+    "items": [
+      {
+        "ingredient": "絲苗米",
+        "type": "主食材",
+        "amount": "2 碗白飯",
+        "default_checked": false,
+        "keywords": [
+          "米",
+          "絲苗米",
+          "香米"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "3 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      },
+      {
+        "ingredient": "蝦仁",
+        "type": "主食材",
+        "amount": "150g",
+        "default_checked": true,
+        "keywords": [
+          "蝦仁",
+          "蝦"
+        ]
+      },
+      {
+        "ingredient": "青蔥",
+        "type": "調味料",
+        "amount": "2 棵切蔥花",
+        "default_checked": false,
+        "keywords": [
+          "青蔥",
+          "蔥"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "肉醬意粉",
+    "aliases": [
+      "番茄肉醬意粉",
+      "茄汁肉醬意粉"
+    ],
+    "summary": "大人小朋友都愛西式主食（2-3人份），免治牛肉/豬肉配洋蔥番茄蓉熬煮濃醬",
+    "items": [
+      {
+        "ingredient": "意粉",
+        "type": "主食材",
+        "amount": "250g",
+        "default_checked": true,
+        "keywords": [
+          "意粉",
+          "意大利粉"
+        ]
+      },
+      {
+        "ingredient": "免治牛肉/豬肉",
+        "type": "主食材",
+        "amount": "250g",
+        "default_checked": true,
+        "keywords": [
+          "免治",
+          "牛肉",
+          "豬肉"
+        ]
+      },
+      {
+        "ingredient": "番茄",
+        "type": "主食材",
+        "amount": "3 個 (或罐裝番茄蓉)",
+        "default_checked": true,
+        "keywords": [
+          "番茄"
+        ]
+      },
+      {
+        "ingredient": "洋蔥",
+        "type": "主食材",
+        "amount": "1 個切碎",
+        "default_checked": true,
+        "keywords": [
+          "洋蔥"
+        ]
+      },
+      {
+        "ingredient": "番茄醬",
+        "type": "調味料",
+        "amount": "3 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "番茄醬",
+          "茄汁"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "白汁雞皇飯",
+    "aliases": [
+      "白汁蘑菇雞皇飯",
+      "忌廉雞皇飯"
+    ],
+    "summary": "香滑濃郁港式西餐（2-3人份），牛油炒香洋蔥蘑菇與雞柳，加入鮮奶與忌廉湯煮成白汁",
+    "items": [
+      {
+        "ingredient": "雞柳/雞扒",
+        "type": "主食材",
+        "amount": "300g (切件)",
+        "default_checked": true,
+        "keywords": [
+          "雞柳",
+          "雞扒",
+          "雞胸"
+        ]
+      },
+      {
+        "ingredient": "鮮牛奶",
+        "type": "主食材",
+        "amount": "250ml",
+        "default_checked": true,
+        "keywords": [
+          "鮮奶",
+          "牛奶"
+        ]
+      },
+      {
+        "ingredient": "蘑菇",
+        "type": "主食材",
+        "amount": "1 盒 (切片)",
+        "default_checked": true,
+        "keywords": [
+          "蘑菇",
+          "白蘑菇"
+        ]
+      },
+      {
+        "ingredient": "牛油",
+        "type": "調味料",
+        "amount": "20g",
+        "default_checked": false,
+        "keywords": [
+          "牛油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "西芹炒雞柳",
+    "aliases": [
+      "西芹炒肉片",
+      "西芹炒蝦仁"
+    ],
+    "summary": "爽脆低脂健康小炒（2-3人份），西芹斜切薄片配合嫩滑雞柳快炒",
+    "items": [
+      {
+        "ingredient": "西芹",
+        "type": "主食材",
+        "amount": "3-4 條 (斜切片)",
+        "default_checked": true,
+        "keywords": [
+          "西芹"
+        ]
+      },
+      {
+        "ingredient": "雞柳/雞胸",
+        "type": "主食材",
+        "amount": "250g",
+        "default_checked": true,
+        "keywords": [
+          "雞柳",
+          "雞胸",
+          "雞扒"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "節瓜粉絲蝦米煲",
+    "aliases": [
+      "節瓜蝦米粉絲",
+      "節瓜燜粉絲"
+    ],
+    "summary": "清甜家常煲仔菜（2-3人份），粉絲吸盡蝦米鮮味與節瓜清甜湯汁",
+    "items": [
+      {
+        "ingredient": "節瓜",
+        "type": "主食材",
+        "amount": "2 條 (刮皮切塊)",
+        "default_checked": true,
+        "keywords": [
+          "節瓜"
+        ]
+      },
+      {
+        "ingredient": "粉絲",
+        "type": "主食材",
+        "amount": "2 小扎",
+        "default_checked": true,
+        "keywords": [
+          "粉絲"
+        ]
+      },
+      {
+        "ingredient": "蝦米",
+        "type": "主食材",
+        "amount": "30g (泡軟)",
+        "default_checked": true,
+        "keywords": [
+          "蝦米"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "沙爹牛肉粉絲煲",
+    "aliases": [
+      "沙爹肥牛粉絲煲",
+      "沙爹金菇肥牛煲"
+    ],
+    "summary": "濃香惹味煲仔菜（2-3人份），沙爹醬炒香配滑嫩肥牛與吸汁粉絲",
+    "items": [
+      {
+        "ingredient": "肥牛/牛肉片",
+        "type": "主食材",
+        "amount": "300g",
+        "default_checked": true,
+        "keywords": [
+          "肥牛",
+          "牛肉"
+        ]
+      },
+      {
+        "ingredient": "粉絲",
+        "type": "主食材",
+        "amount": "2 小扎",
+        "default_checked": true,
+        "keywords": [
+          "粉絲"
+        ]
+      },
+      {
+        "ingredient": "沙爹醬",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "沙爹"
+        ]
+      },
+      {
+        "ingredient": "洋蔥",
+        "type": "主食材",
+        "amount": "半個切絲",
+        "default_checked": true,
+        "keywords": [
+          "洋蔥"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "蒜蓉炒白菜仔",
+    "aliases": [
+      "清炒白菜仔",
+      "上湯浸白菜仔"
+    ],
+    "summary": "清甜嫩滑時蔬（2-3人份），蒜蓉爆香快炒白菜仔，3分鐘上碟",
+    "items": [
+      {
+        "ingredient": "白菜仔",
+        "type": "主食材",
+        "amount": "約 500g",
+        "default_checked": true,
+        "keywords": [
+          "白菜",
+          "小白菜",
+          "菜心"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "半茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "腐乳通菜",
+    "aliases": [
+      "椒絲腐乳通菜",
+      "蒜蓉炒通菜"
+    ],
+    "summary": "港式大牌檔風味時蔬（2-3人份），腐乳壓爛加少許糖與水調勻，猛火快炒通菜",
+    "items": [
+      {
+        "ingredient": "通菜",
+        "type": "主食材",
+        "amount": "約 500g",
+        "default_checked": true,
+        "keywords": [
+          "通菜",
+          "空心菜"
+        ]
+      },
+      {
+        "ingredient": "腐乳",
+        "type": "調味料",
+        "amount": "2 磚",
+        "default_checked": true,
+        "keywords": [
+          "腐乳"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "咸魚雞粒豆腐煲",
+    "aliases": [
+      "鹹魚雞粒豆腐煲",
+      "海鮮豆腐煲"
+    ],
+    "summary": "經典港式煲仔菜（2-3人份），炸香豆腐粒配合雞粒與鹹魚粒燜煮",
+    "items": [
+      {
+        "ingredient": "豆腐",
+        "type": "主食材",
+        "amount": "2 盒 (硬豆腐切粒)",
+        "default_checked": true,
+        "keywords": [
+          "豆腐"
+        ]
+      },
+      {
+        "ingredient": "雞柳/雞扒",
+        "type": "主食材",
+        "amount": "200g (切粒)",
+        "default_checked": true,
+        "keywords": [
+          "雞柳",
+          "雞扒"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      },
+      {
+        "ingredient": "生薑",
+        "type": "調味料",
+        "amount": "切末去腥",
+        "default_checked": false,
+        "keywords": [
+          "生薑",
+          "薑"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "三色蒸水蛋",
+    "aliases": [
+      "三色蛋",
+      "皮蛋鹹蛋蒸水蛋"
+    ],
+    "summary": "雙重蛋香經典蒸菜（2-3人份），皮蛋與鹹蛋切粒鋪底，倒入鮮雞蛋液蒸熟",
+    "items": [
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "3 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      },
+      {
+        "ingredient": "鹹蛋",
+        "type": "主食材",
+        "amount": "1 隻",
+        "default_checked": true,
+        "keywords": [
+          "鹹蛋"
+        ]
+      },
+      {
+        "ingredient": "皮蛋",
+        "type": "主食材",
+        "amount": "1 隻",
+        "default_checked": true,
+        "keywords": [
+          "皮蛋"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1 湯匙淋面",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "瑞士雞翼",
+    "aliases": [
+      "甜豉油雞翼",
+      "鹵水雞翼"
+    ],
+    "summary": "香港經典甜滷雞翼（2-3人份），生抽、老抽、冰糖與香料慢火浸熟雞翼",
+    "items": [
+      {
+        "ingredient": "雞翼",
+        "type": "主食材",
+        "amount": "12 隻 (約500g)",
+        "default_checked": true,
+        "keywords": [
+          "雞翼",
+          "雞中翼"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "4 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "老抽",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "老抽"
+        ]
+      },
+      {
+        "ingredient": "冰糖/砂糖",
+        "type": "調味料",
+        "amount": "40g",
+        "default_checked": false,
+        "keywords": [
+          "冰糖",
+          "砂糖"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "滑蛋炒牛肉",
+    "aliases": [
+      "滑蛋牛肉",
+      "滑蛋叉燒"
+    ],
+    "summary": "茶餐廳招牌滑蛋小炒（2-3人份），牛肉片炒至八成熟拌入蛋漿慢火推至半凝固",
+    "items": [
+      {
+        "ingredient": "牛肉",
+        "type": "主食材",
+        "amount": "250g (切片)",
+        "default_checked": true,
+        "keywords": [
+          "牛肉",
+          "牛柳"
+        ]
+      },
+      {
+        "ingredient": "雞蛋",
+        "type": "主食材",
+        "amount": "5 隻",
+        "default_checked": true,
+        "keywords": [
+          "雞蛋"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1 湯匙醃牛肉",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "酸甜排骨",
+    "aliases": [
+      "鎮江骨",
+      "糖醋排骨"
+    ],
+    "summary": "開胃下飯排骨料理（2-3人份），排骨煎香或炸香後裹上酸甜糖醋汁收濃",
+    "items": [
+      {
+        "ingredient": "排骨",
+        "type": "主食材",
+        "amount": "450g",
+        "default_checked": true,
+        "keywords": [
+          "排骨"
+        ]
+      },
+      {
+        "ingredient": "白醋/鎮江醋",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "醋",
+          "白醋",
+          "鎮江醋"
+        ]
+      },
+      {
+        "ingredient": "砂糖",
+        "type": "調味料",
+        "amount": "2.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "砂糖",
+          "幼砂糖"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "椰菜炒粉絲",
+    "aliases": [
+      "包菜炒粉絲",
+      "蝦米炒椰菜"
+    ],
+    "summary": "清甜爽脆家常小炒（2-3人份），椰菜切絲配泡軟粉絲與蝦米炒香",
+    "items": [
+      {
+        "ingredient": "椰菜",
+        "type": "主食材",
+        "amount": "半個 (切絲)",
+        "default_checked": true,
+        "keywords": [
+          "椰菜",
+          "包菜"
+        ]
+      },
+      {
+        "ingredient": "粉絲",
+        "type": "主食材",
+        "amount": "2 小扎",
+        "default_checked": true,
+        "keywords": [
+          "粉絲"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "青瓜炒肉片",
+    "aliases": [
+      "黃瓜炒肉片",
+      "青瓜炒雞柳"
+    ],
+    "summary": "清爽快手家常菜（2-3人份），青瓜切片去籽保持爽脆，配嫩滑豬肉片",
+    "items": [
+      {
+        "ingredient": "青瓜",
+        "type": "主食材",
+        "amount": "2 條 (斜切片)",
+        "default_checked": true,
+        "keywords": [
+          "青瓜",
+          "黃瓜"
+        ]
+      },
+      {
+        "ingredient": "豬肉/瘦肉",
+        "type": "主食材",
+        "amount": "250g (切片)",
+        "default_checked": true,
+        "keywords": [
+          "豬肉",
+          "瘦肉",
+          "豬扒"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      },
+      {
+        "ingredient": "蠔油",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "蠔油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "老少平安",
+    "aliases": [
+      "鯪魚肉蒸豆腐",
+      "肉碎鯪魚蒸豆腐"
+    ],
+    "summary": "軟滑無骨長幼皆宜（2-3人份），鯪魚滑與豆腐壓碎拌勻蒸熟淋豉油熟油",
+    "items": [
+      {
+        "ingredient": "豆腐",
+        "type": "主食材",
+        "amount": "2 盒 (滑豆腐)",
+        "default_checked": true,
+        "keywords": [
+          "豆腐"
+        ]
+      },
+      {
+        "ingredient": "鯪魚滑/免治豬肉",
+        "type": "主食材",
+        "amount": "250g",
+        "default_checked": true,
+        "keywords": [
+          "鯪魚",
+          "魚滑",
+          "免治豬肉"
+        ]
+      },
+      {
+        "ingredient": "青蔥",
+        "type": "調味料",
+        "amount": "2 棵切蔥花",
+        "default_checked": false,
+        "keywords": [
+          "青蔥",
+          "蔥"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "1.5 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "黑椒牛柳絲炒意粉",
+    "aliases": [
+      "黑椒牛柳意粉",
+      "黑椒牛肉炒意粉"
+    ],
+    "summary": "港式茶餐廳經典炒意粉（2-3人份），黑椒汁香濃惹味，意粉爽口彈牙",
+    "items": [
+      {
+        "ingredient": "意粉",
+        "type": "主食材",
+        "amount": "250g",
+        "default_checked": true,
+        "keywords": [
+          "意粉"
+        ]
+      },
+      {
+        "ingredient": "牛肉/牛柳",
+        "type": "主食材",
+        "amount": "250g (切絲)",
+        "default_checked": true,
+        "keywords": [
+          "牛肉",
+          "牛柳"
+        ]
+      },
+      {
+        "ingredient": "洋蔥",
+        "type": "主食材",
+        "amount": "1 個 (切絲)",
+        "default_checked": true,
+        "keywords": [
+          "洋蔥"
+        ]
+      },
+      {
+        "ingredient": "黑椒汁/黑胡椒",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "黑椒",
+          "黑胡椒"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "金菇肥牛卷",
+    "aliases": [
+      "金針菇肥牛",
+      "照燒金菇肥牛"
+    ],
+    "summary": "10分鐘宴客快手菜（2-3人份），肥牛片捲起金針菇煎香淋上照燒醬汁",
+    "items": [
+      {
+        "ingredient": "肥牛片",
+        "type": "主食材",
+        "amount": "1 盒 (約300g)",
+        "default_checked": true,
+        "keywords": [
+          "肥牛",
+          "牛肉"
+        ]
+      },
+      {
+        "ingredient": "金針菇",
+        "type": "主食材",
+        "amount": "1-2 包 (切去根部)",
+        "default_checked": true,
+        "keywords": [
+          "金針菇",
+          "金菇"
+        ]
+      },
+      {
+        "ingredient": "生抽",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "生抽",
+          "豉油"
+        ]
+      },
+      {
+        "ingredient": "砂糖",
+        "type": "調味料",
+        "amount": "1 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "砂糖",
+          "幼砂糖"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "羅宋湯",
+    "aliases": [
+      "港式羅宋湯",
+      "番茄牛肉蔬菜湯"
+    ],
+    "summary": "酸甜開胃港式西湯（4人份），番茄、薯仔、紅蘿蔔、椰菜與牛腩慢火熬出濃郁湯底",
+    "items": [
+      {
+        "ingredient": "番茄",
+        "type": "主食材",
+        "amount": "4 個",
+        "default_checked": true,
+        "keywords": [
+          "番茄"
+        ]
+      },
+      {
+        "ingredient": "薯仔",
+        "type": "主食材",
+        "amount": "2 個",
+        "default_checked": true,
+        "keywords": [
+          "薯仔"
+        ]
+      },
+      {
+        "ingredient": "紅蘿蔔",
+        "type": "主食材",
+        "amount": "1 條",
+        "default_checked": true,
+        "keywords": [
+          "紅蘿蔔",
+          "甘筍"
+        ]
+      },
+      {
+        "ingredient": "椰菜",
+        "type": "主食材",
+        "amount": "1/4 個",
+        "default_checked": true,
+        "keywords": [
+          "椰菜"
+        ]
+      },
+      {
+        "ingredient": "牛腩/牛肉",
+        "type": "主食材",
+        "amount": "300g",
+        "default_checked": true,
+        "keywords": [
+          "牛腩",
+          "牛肉"
+        ]
+      },
+      {
+        "ingredient": "番茄醬",
+        "type": "調味料",
+        "amount": "3 湯匙",
+        "default_checked": false,
+        "keywords": [
+          "番茄醬",
+          "茄汁"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "蓮藕炆豬肉",
+    "aliases": [
+      "南乳蓮藕炆豬肉",
+      "蓮藕炆腩肉"
+    ],
+    "summary": "粉糯香濃傳統粵菜（3人份），蓮藕切片配五花腩與南乳/柱侯醬慢火焖煮",
+    "items": [
+      {
+        "ingredient": "蓮藕",
+        "type": "主食材",
+        "amount": "1 節 (約450g)",
+        "default_checked": true,
+        "keywords": [
+          "蓮藕"
+        ]
+      },
+      {
+        "ingredient": "豬肉/五花腩",
+        "type": "主食材",
+        "amount": "350g",
+        "default_checked": true,
+        "keywords": [
+          "豬肉",
+          "五花腩",
+          "豬扒"
+        ]
+      },
+      {
+        "ingredient": "南乳/蠔油",
+        "type": "調味料",
+        "amount": "2 湯匙",
+        "default_checked": true,
+        "keywords": [
+          "南乳",
+          "蠔油"
+        ]
+      },
+      {
+        "ingredient": "蒜頭",
+        "type": "調味料",
+        "amount": "3 瓣",
+        "default_checked": false,
+        "keywords": [
+          "蒜頭"
+        ]
+      }
+    ]
+  },
+  {
+    "dish": "椒鹽豆腐",
+    "aliases": [
+      "脆皮椒鹽豆腐",
+      "黃金豆腐"
+    ],
+    "summary": "外脆內嫩香口小菜（2-3人份），硬豆腐沾粟粉煎炸至金黃，撒上椒鹽與蔥花",
+    "items": [
+      {
+        "ingredient": "豆腐",
+        "type": "主食材",
+        "amount": "2 盒 (硬豆腐切方塊)",
+        "default_checked": true,
+        "keywords": [
+          "豆腐"
+        ]
+      },
+      {
+        "ingredient": "粟粉",
+        "type": "調味料",
+        "amount": "4 湯匙裹粉",
+        "default_checked": false,
+        "keywords": [
+          "粟粉",
+          "生粉"
+        ]
+      },
+      {
+        "ingredient": "青蔥",
+        "type": "調味料",
+        "amount": "2 棵切粒",
+        "default_checked": false,
+        "keywords": [
+          "青蔥",
+          "蔥"
+        ]
+      },
+      {
+        "ingredient": "幼鹽",
+        "type": "調味料",
+        "amount": "1 茶匙",
+        "default_checked": false,
+        "keywords": [
+          "幼鹽",
+          "海鹽"
+        ]
+      }
+    ]
+  }
+]
