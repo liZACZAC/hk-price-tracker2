@@ -444,7 +444,81 @@
             aeon: 'AEON'
         };
 
-        const DEFAULT_FALLBACK_IMG = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80';
+        // ==================== 精準實物關鍵字配圖引擎（徹底杜絕張冠李戴） ====================
+        const PRODUCT_IMAGE_MAP = [
+            // 電池與日用品
+            { kw: ['電池', '金霸王'], url: 'https://loremflickr.com/400/300/aa,batteries/all', icon: 'fa-battery-full', bg: 'from-amber-500 to-yellow-600' },
+            { kw: ['漂白水', '消毒'], url: 'https://loremflickr.com/400/300/bleach,bottle,cleaning/all', icon: 'fa-pump-soap', bg: 'from-sky-500 to-blue-600' },
+            { kw: ['廚房紙', '面紙', '紙手帕', '衛生紙', '濕紙巾'], url: 'https://loremflickr.com/400/300/tissue,paper,roll/all', icon: 'fa-toilet-paper', bg: 'from-teal-500 to-emerald-600' },
+            { kw: ['洗潔精', '清潔劑', '潔廁液', '百潔布'], url: 'https://loremflickr.com/400/300/dish,soap,detergent/all', icon: 'fa-spray-can-sparkles', bg: 'from-cyan-500 to-blue-600' },
+            { kw: ['洗衣液', '洗衣珠'], url: 'https://loremflickr.com/400/300/laundry,detergent,bottle/all', icon: 'fa-jug-detergent', bg: 'from-indigo-500 to-purple-600' },
+            { kw: ['潔手液'], url: 'https://loremflickr.com/400/300/hand,soap,dispenser/all', icon: 'fa-hands-bubbles', bg: 'from-emerald-500 to-teal-600' },
+            { kw: ['牙膏', '漱口水'], url: 'https://loremflickr.com/400/300/toothpaste,toothbrush/all', icon: 'fa-tooth', bg: 'from-blue-500 to-cyan-600' },
+            { kw: ['沐浴', '洗髮'], url: 'https://loremflickr.com/400/300/shampoo,bottle/all', icon: 'fa-pump-soap', bg: 'from-rose-400 to-pink-600' },
+            { kw: ['垃圾袋', '保鮮紙', '保鮮袋'], url: 'https://loremflickr.com/400/300/plastic,wrap,kitchen/all', icon: 'fa-box-open', bg: 'from-slate-500 to-slate-700' },
+            { kw: ['衛生巾'], url: 'https://loremflickr.com/400/300/cotton,pads,care/all', icon: 'fa-heart', bg: 'from-pink-400 to-rose-500' },
+            { kw: ['剃鬚刀'], url: 'https://loremflickr.com/400/300/razor,shaving/all', icon: 'fa-scissors', bg: 'from-slate-600 to-zinc-800' },
+
+            // 飲品與乳品
+            { kw: ['可樂', '汽水'], url: 'https://loremflickr.com/400/300/coca,cola,can/all', icon: 'fa-can-food', bg: 'from-red-600 to-rose-700' },
+            { kw: ['檸檬茶', '解茶', '茶'], url: 'https://loremflickr.com/400/300/iced,lemon,tea/all', icon: 'fa-mug-hot', bg: 'from-amber-500 to-orange-600' },
+            { kw: ['鮮奶', '低脂奶', '牛奶', '豆奶', '益力多'], url: 'https://loremflickr.com/400/300/milk,carton,bottle/all', icon: 'fa-bottle-droplet', bg: 'from-blue-400 to-indigo-500' },
+            { kw: ['寶礦力'], url: 'https://loremflickr.com/400/300/sports,drink,bottle/all', icon: 'fa-bottle-water', bg: 'from-sky-500 to-blue-600' },
+
+            // 肉類與海鮮
+            { kw: ['雞翼', '雞中翼'], url: 'https://loremflickr.com/400/300/raw,chicken,wings/all', icon: 'fa-drumstick-bite', bg: 'from-orange-500 to-amber-600' },
+            { kw: ['雞柳', '雞扒', '雞上脾'], url: 'https://loremflickr.com/400/300/raw,chicken,breast/all', icon: 'fa-drumstick-bite', bg: 'from-amber-500 to-orange-600' },
+            { kw: ['豬扒', '排骨', '五花腩', '豬頸肉', '梅頭', '免治豬肉'], url: 'https://loremflickr.com/400/300/raw,pork,meat/all', icon: 'fa-bacon', bg: 'from-rose-500 to-red-600' },
+            { kw: ['牛肉', '肥牛', '牛腩'], url: 'https://loremflickr.com/400/300/raw,beef,steak/all', icon: 'fa-burger', bg: 'from-red-600 to-rose-800' },
+            { kw: ['臘腸', '火腿'], url: 'https://loremflickr.com/400/300/sausage,ham/all', icon: 'fa-hotdog', bg: 'from-red-500 to-orange-600' },
+            { kw: ['蝦仁', '蝦米'], url: 'https://loremflickr.com/400/300/raw,shrimp,prawns/all', icon: 'fa-shrimp', bg: 'from-orange-400 to-red-500' },
+            { kw: ['魚柳', '鯇魚', '三文魚'], url: 'https://loremflickr.com/400/300/salmon,fish,fillet/all', icon: 'fa-fish', bg: 'from-cyan-600 to-blue-700' },
+            { kw: ['魷魚', '帶子', '花蛤', '沙白蜆'], url: 'https://loremflickr.com/400/300/seafood,scallops,clams/all', icon: 'fa-fish-fins', bg: 'from-teal-500 to-cyan-700' },
+
+            // 蛋、豆品與蔬菜
+            { kw: ['雞蛋', '鹹蛋', '皮蛋'], url: 'https://loremflickr.com/400/300/eggs,carton/all', icon: 'fa-egg', bg: 'from-amber-400 to-yellow-600' },
+            { kw: ['豆腐'], url: 'https://loremflickr.com/400/300/tofu,blocks/all', icon: 'fa-cube', bg: 'from-stone-400 to-amber-600' },
+            { kw: ['薯仔'], url: 'https://loremflickr.com/400/300/potatoes,fresh/all', icon: 'fa-seedling', bg: 'from-yellow-600 to-amber-700' },
+            { kw: ['番茄'], url: 'https://loremflickr.com/400/300/tomatoes,fresh/all', icon: 'fa-apple-whole', bg: 'from-red-500 to-rose-600' },
+            { kw: ['西蘭花'], url: 'https://loremflickr.com/400/300/broccoli,fresh/all', icon: 'fa-leaf', bg: 'from-emerald-600 to-green-700' },
+            { kw: ['菜心', '芥蘭', '白菜', '通菜', '椰菜', '娃娃菜', '西芹', '荷蘭豆'], url: 'https://loremflickr.com/400/300/bok,choy,green,vegetables/all', icon: 'fa-leaf', bg: 'from-green-500 to-emerald-700' },
+            { kw: ['青瓜', '翠玉瓜', '涼瓜', '節瓜', '冬瓜'], url: 'https://loremflickr.com/400/300/cucumber,zucchini/all', icon: 'fa-seedling', bg: 'from-lime-500 to-green-600' },
+            { kw: ['茄子'], url: 'https://loremflickr.com/400/300/eggplant,fresh/all', icon: 'fa-seedling', bg: 'from-purple-600 to-indigo-700' },
+            { kw: ['紅蘿蔔'], url: 'https://loremflickr.com/400/300/carrots,fresh/all', icon: 'fa-carrot', bg: 'from-orange-500 to-amber-600' },
+            { kw: ['洋蔥'], url: 'https://loremflickr.com/400/300/onions,fresh/all', icon: 'fa-circle-dot', bg: 'from-amber-500 to-yellow-700' },
+            { kw: ['蒜頭'], url: 'https://loremflickr.com/400/300/garlic,bulbs/all', icon: 'fa-seedling', bg: 'from-stone-400 to-stone-600' },
+            { kw: ['生薑', '蓮藕'], url: 'https://loremflickr.com/400/300/ginger,root/all', icon: 'fa-seedling', bg: 'from-amber-600 to-yellow-800' },
+            { kw: ['青蔥'], url: 'https://loremflickr.com/400/300/green,onions,scallions/all', icon: 'fa-leaf', bg: 'from-green-500 to-teal-600' },
+            { kw: ['金針菇', '蘑菇', '冬菇', '黑木耳'], url: 'https://loremflickr.com/400/300/mushrooms,fresh/all', icon: 'fa-cloud', bg: 'from-stone-500 to-amber-700' },
+            { kw: ['三色椒'], url: 'https://loremflickr.com/400/300/bell,peppers/all', icon: 'fa-pepper-hot', bg: 'from-red-500 to-yellow-500' },
+            { kw: ['銀芽'], url: 'https://loremflickr.com/400/300/bean,sprouts/all', icon: 'fa-seedling', bg: 'from-lime-400 to-emerald-600' },
+
+            // 調味料、米麵與罐頭
+            { kw: ['生抽', '老抽', '蒸魚豉油', '蠔油'], url: 'https://loremflickr.com/400/300/soy,sauce,bottle/all', icon: 'fa-bottle-droplet', bg: 'from-amber-800 to-stone-900' },
+            { kw: ['花生油', '芝麻油'], url: 'https://loremflickr.com/400/300/cooking,oil,bottle/all', icon: 'fa-bottle-droplet', bg: 'from-yellow-500 to-amber-600' },
+            { kw: ['幼鹽', '砂糖', '粟粉'], url: 'https://loremflickr.com/400/300/sugar,salt,flour/all', icon: 'fa-jar', bg: 'from-slate-400 to-slate-600' },
+            { kw: ['番茄醬', '豆瓣醬', '沙爹醬', '柱侯醬', 'XO醬', '黑椒汁', '咖喱', '豆豉', '腐乳'], url: 'https://loremflickr.com/400/300/chili,sauce,jar/all', icon: 'fa-jar', bg: 'from-red-600 to-amber-700' },
+            { kw: ['香米'], url: 'https://loremflickr.com/400/300/jasmine,rice,bag/all', icon: 'fa-bowl-rice', bg: 'from-amber-500 to-yellow-600' },
+            { kw: ['即食麵', '意粉', '粉絲', '沙河粉', '蝦子麵'], url: 'https://loremflickr.com/400/300/noodles,pasta/all', icon: 'fa-bowl-food', bg: 'from-orange-400 to-amber-600' },
+            { kw: ['菠蘿', '粟米蓉', '椰漿', '清雞湯', '紫菜'], url: 'https://loremflickr.com/400/300/canned,food,soup/all', icon: 'fa-can-food', bg: 'from-yellow-500 to-orange-600' }
+        ];
+
+        function getSmartProductMedia(product) {
+            const name = product.name || '';
+            const matched = PRODUCT_IMAGE_MAP.find(entry => entry.kw.some(k => name.includes(k)));
+            if (matched) {
+                return {
+                    url: `${matched.url}?lock=${product.id}`,
+                    icon: matched.icon,
+                    bg: matched.bg
+                };
+            }
+            return {
+                url: `https://loremflickr.com/400/300/grocery,supermarket/all?lock=${product.id}`,
+                icon: 'fa-basket-shopping',
+                bg: 'from-emerald-500 to-teal-700'
+            };
+        }
 
         // 零食黑名單（徹底防止鹽/糖/番茄配對到薯片或豆漿）
         const SNACK_BLOCKLIST = [
