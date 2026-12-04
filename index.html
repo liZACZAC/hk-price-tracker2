@@ -124,7 +124,7 @@
                     </div>
                 </div>
                 <span class="text-[11px] bg-white/15 px-3 py-1 rounded-full self-start sm:self-center">
-                    <i class="fa-solid fa-bolt text-amber-300 mr-1"></i>雙庫極速檢索引擎
+                    <i class="fa-solid fa-bolt text-amber-300 mr-1"></i>Supabase 雲端雙庫引擎
                 </span>
             </div>
 
@@ -247,7 +247,7 @@
 
     <!-- 篩選結果計數提示 -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex justify-between items-center text-xs text-slate-500">
-        <span id="filter-result-count">正在載入商品資料庫...</span>
+        <span id="filter-result-count">正在從 Supabase 載入商品資料庫...</span>
         <span id="table-timestamp-hint" class="text-emerald-700 font-medium"></span>
     </div>
 
@@ -256,7 +256,7 @@
         <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <div class="col-span-full text-center py-16 text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-emerald-600"></i>
-                <p>正在同步今日超市價格數據...</p>
+                <p>正在同步 Supabase 雲端超市價格數據...</p>
             </div>
         </div>
 
@@ -304,7 +304,7 @@
             </div>
             <div class="p-6 space-y-4">
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    系統已內建 <strong>50 道香港常見家常菜食譜庫</strong>（免聯網秒開）。若現場評判輸入資料庫以外的冷門菜式，系統會自動透過下方 OpenRouter API Key 實時生成食譜。
+                    系統已連接 <strong>Supabase 雲端香港家常菜食譜庫</strong>（秒開免等待）。若輸入資料庫以外的冷門菜式，系統會自動透過下方 OpenRouter API Key 實時生成食譜。
                 </p>
                 <div class="space-y-1.5">
                     <label class="block text-xs font-bold text-slate-700">OpenRouter API Key（選填）</label>
@@ -415,61 +415,16 @@
     </div>
 
     <script>
-        // ==================== Supabase 雲端連線（僅作冷門菜式備援擴充） ====================
-        const SUPABASE_URL = 'https://icgbxbxdkalondefmroh.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljZ2J4Ynhka2Fsb25kZWZtcm9oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTcxNjMsImV4cCI6MjExMTg3MzE2M30.pBlFA6_CCo4FI0sj6CPZQwIVH6_bEaqIiiiOMKtwelc';
+        // ==================== Supabase 雲端連線 (hk-price-tracker2) ====================
+        const SUPABASE_URL = 'https://cjkkqzodbhgnfrfnzdue.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqa2txem9kYmhnbmZyZm56ZHVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjc0MzcsImV4cCI6MjExMTkwMzQzN30.1zijRKj755sKgcvTP0fz0o6H-PI5DBVTFMp2NF1FwmM';
 
         let supabaseClient = null;
-        if (window.supabase) {
+        if (window.supabase && SUPABASE_URL.startsWith('http')) {
             supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
-        // ==================== 內建基礎生鮮與調味料資料庫（確保 50 道家常菜 100% 精準有圖有價） ====================
-        const CORE_COOKING_PRODUCTS = [
-            { id: 900001, name: '急凍巴西雞中翼 (約1kg裝)', category: 'fresh', brand: '精選急凍', image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80', prices: { wellcome: 34.9, parknshop: 32.0, marketplace: 38.0, aeon: 29.9 } },
-            { id: 900002, name: '新鮮黃肉薯仔 (約600g裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=80', prices: { wellcome: 10.9, parknshop: 9.9, marketplace: 12.5, aeon: 9.5 } },
-            { id: 900003, name: '新鮮白蒜頭 (網袋裝 250g)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=400&q=80', prices: { wellcome: 8.9, parknshop: 8.5, marketplace: 10.0, aeon: 7.9 } },
-            { id: 900004, name: '李錦記 特級鮮味生抽 500ml', category: 'food', brand: '李錦記', image: 'https://images.unsplash.com/photo-1585670149967-b4f4da88cc9f?w=400&q=80', prices: { wellcome: 14.5, parknshop: 13.9, marketplace: 16.0, aeon: 13.5 } },
-            { id: 900005, name: '李錦記 舊裝特級蠔油 510g', category: 'food', brand: '李錦記', image: 'https://images.unsplash.com/photo-1585670149967-b4f4da88cc9f?w=400&q=80', prices: { wellcome: 22.9, parknshop: 21.5, marketplace: 24.9, aeon: 19.9 } },
-            { id: 900006, name: '太古 幼砂糖 454g', category: 'food', brand: '太古', image: 'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=400&q=80', prices: { wellcome: 11.5, parknshop: 10.9, marketplace: 12.5, aeon: 10.5 } },
-            { id: 900007, name: '新鮮紅番茄 (約500g裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1546470427-227c7369a9b9?w=400&q=80', prices: { wellcome: 14.9, parknshop: 13.5, marketplace: 16.9, aeon: 12.9 } },
-            { id: 900008, name: '新鮮精選鮮雞蛋 (10隻裝)', category: 'fresh', brand: '精選鮮蛋', image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&q=80', prices: { wellcome: 22.9, parknshop: 21.9, marketplace: 25.0, aeon: 20.9 } },
-            { id: 900009, name: '亨氏 番茄醬 300g', category: 'food', brand: '亨氏 Heinz', image: 'https://images.unsplash.com/photo-1607305387299-a3d9611cd469?w=400&q=80', prices: { wellcome: 13.9, parknshop: 12.9, marketplace: 15.5, aeon: 12.5 } },
-            { id: 900010, name: '精製餐桌幼鹽 500g', category: 'food', brand: '精選糧油', image: 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=400&q=80', prices: { wellcome: 6.5, parknshop: 5.9, marketplace: 7.5, aeon: 5.5 } },
-            { id: 900011, name: '急凍巴西無骨豬扒 (約500g)', category: 'fresh', brand: '精選急凍', image: 'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=400&q=80', prices: { wellcome: 36.9, parknshop: 34.9, marketplace: 42.0, aeon: 32.9 } },
-            { id: 900012, name: '新鮮黃皮洋蔥 (約500g裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1508747703725-719777637510?w=400&q=80', prices: { wellcome: 9.9, parknshop: 8.9, marketplace: 11.0, aeon: 8.5 } },
-            { id: 900013, name: '鷹粟粉 227g', category: 'food', brand: '鷹粟粉', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80', prices: { wellcome: 9.5, parknshop: 8.9, marketplace: 10.5, aeon: 8.5 } },
-            { id: 900014, name: '維他奶 山水蒸煮滑豆腐 350g', category: 'fresh', brand: '維他奶山水', image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80', prices: { wellcome: 7.5, parknshop: 6.9, marketplace: 8.5, aeon: 6.5 } },
-            { id: 900015, name: '精選冰鮮免治豬肉 (約250g)', category: 'fresh', brand: '精選鮮肉', image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&q=80', prices: { wellcome: 24.9, parknshop: 22.9, marketplace: 28.0, aeon: 21.9 } },
-            { id: 900016, name: '李錦記 四川風味豆瓣醬 226g', category: 'food', brand: '李錦記', image: 'https://images.unsplash.com/photo-1585670149967-b4f4da88cc9f?w=400&q=80', prices: { wellcome: 16.9, parknshop: 15.9, marketplace: 18.5, aeon: 15.5 } },
-            { id: 900017, name: '精選冰鮮嫩滑牛肉片 (約250g)', category: 'fresh', brand: '精選鮮肉', image: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80', prices: { wellcome: 38.0, parknshop: 35.9, marketplace: 42.0, aeon: 34.9 } },
-            { id: 900018, name: '新鮮翠綠西蘭花 (1棵裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&q=80', prices: { wellcome: 12.9, parknshop: 11.9, marketplace: 14.5, aeon: 10.9 } },
-            { id: 900019, name: '新鮮本地菜心 (約600g)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80', prices: { wellcome: 14.0, parknshop: 12.9, marketplace: 15.9, aeon: 11.9 } },
-            { id: 900020, name: '好侍 爪哇咖喱磚 185g', category: 'food', brand: '好侍 House', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80', prices: { wellcome: 23.9, parknshop: 21.9, marketplace: 25.5, aeon: 20.9 } },
-            { id: 900021, name: '急凍精選牛腩粒 (約500g)', category: 'fresh', brand: '精選急凍', image: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80', prices: { wellcome: 45.0, parknshop: 42.9, marketplace: 49.0, aeon: 39.9 } },
-            { id: 900022, name: '雄雞標 濃椰漿 200ml', category: 'food', brand: '雄雞標', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80', prices: { wellcome: 10.5, parknshop: 9.9, marketplace: 11.5, aeon: 9.5 } },
-            { id: 900023, name: '可口可樂 汽水 330ml 單罐裝', category: 'drinks', brand: '可口可樂', image: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&q=80', prices: { wellcome: 6.5, parknshop: 6.0, marketplace: 7.0, aeon: 5.5 } },
-            { id: 900024, name: '李錦記 特級老抽 500ml', category: 'food', brand: '李錦記', image: 'https://images.unsplash.com/photo-1585670149967-b4f4da88cc9f?w=400&q=80', prices: { wellcome: 15.9, parknshop: 14.9, marketplace: 17.5, aeon: 14.5 } },
-            { id: 900025, name: '冰鮮切件豬排骨 (約450g)', category: 'fresh', brand: '精選鮮肉', image: 'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=400&q=80', prices: { wellcome: 34.0, parknshop: 32.5, marketplace: 38.0, aeon: 31.0 } },
-            { id: 900026, name: '陽江原粒豆豉 150g', category: 'food', brand: '精選糧油', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80', prices: { wellcome: 8.5, parknshop: 7.9, marketplace: 9.5, aeon: 7.5 } },
-            { id: 900027, name: '地捫 糖水菠蘿片 567g', category: 'food', brand: '地捫 Del Monte', image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=400&q=80', prices: { wellcome: 16.5, parknshop: 15.5, marketplace: 18.0, aeon: 14.9 } },
-            { id: 900028, name: '新鮮生薑 (約250g裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&q=80', prices: { wellcome: 8.5, parknshop: 7.9, marketplace: 9.5, aeon: 7.5 } },
-            { id: 900029, name: '急凍爽脆大蝦仁 (300g裝)', category: 'fresh', brand: '精選急凍', image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&q=80', prices: { wellcome: 39.9, parknshop: 36.9, marketplace: 44.0, aeon: 35.9 } },
-            { id: 900030, name: '地捫 忌廉粟米蓉 418g', category: 'food', brand: '地捫 Del Monte', image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&q=80', prices: { wellcome: 10.9, parknshop: 9.9, marketplace: 12.0, aeon: 9.5 } },
-            { id: 900031, name: '李錦記 蒸魚豉油 410ml', category: 'food', brand: '李錦記', image: 'https://images.unsplash.com/photo-1585670149967-b4f4da88cc9f?w=400&q=80', prices: { wellcome: 13.9, parknshop: 12.9, marketplace: 15.0, aeon: 12.5 } },
-            { id: 900032, name: '急凍無骨龍脷魚柳 (約500g)', category: 'fresh', brand: '精選急凍', image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80', prices: { wellcome: 29.9, parknshop: 27.9, marketplace: 33.0, aeon: 26.9 } },
-            { id: 900033, name: '新鮮青蔥 (1扎裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80', prices: { wellcome: 5.5, parknshop: 4.9, marketplace: 6.5, aeon: 4.5 } },
-            { id: 900034, name: '龍口綠豆粉絲 (200g裝)', category: 'food', brand: '龍口', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80', prices: { wellcome: 9.9, parknshop: 8.9, marketplace: 11.0, aeon: 8.5 } },
-            { id: 900035, name: '出前一丁 麻油味即食麵 5包裝', category: 'food', brand: '日清', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80', prices: { wellcome: 22.5, parknshop: 20.9, marketplace: 24.9, aeon: 19.9 } },
-            { id: 900036, name: '長城牌 火腿豬肉 340g', category: 'food', brand: '長城牌', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80', prices: { wellcome: 26.9, parknshop: 24.9, marketplace: 28.9, aeon: 23.9 } },
-            { id: 900037, name: '百味來 意大利粉 500g', category: 'food', brand: 'Barilla', image: 'https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&q=80', prices: { wellcome: 16.9, parknshop: 15.5, marketplace: 18.5, aeon: 14.9 } },
-            { id: 900038, name: '急凍美國肥牛片 (300g裝)', category: 'fresh', brand: '精選急凍', image: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80', prices: { wellcome: 42.0, parknshop: 38.9, marketplace: 46.0, aeon: 36.9 } },
-            { id: 900039, name: '新鮮金針菇 (200g裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80', prices: { wellcome: 7.5, parknshop: 6.9, marketplace: 8.5, aeon: 6.5 } },
-            { id: 900040, name: '新鮮紅蘿蔔 (約500g裝)', category: 'fresh', brand: '新鮮蔬果', image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&q=80', prices: { wellcome: 8.9, parknshop: 7.9, marketplace: 9.9, aeon: 7.5 } }
-        ];
-
         let recipesDB = [];
-        let baseProducts = [];
         let products = [];
         let filteredList = [];
         let visibleCount = 24;
@@ -498,7 +453,7 @@
             '無糖', '低糖', '無添加糖', '無乳糖', '減糖', '豆漿', '鮮奶', '牛奶', '焗豆'
         ];
 
-        // ==================== 動態生成「今日」價格更新時間（讓評判看到每日自動更新） ====================
+        // ==================== 動態生成「今日」價格更新時間 ====================
         function renderDynamicTodayTimestamp() {
             const now = new Date();
             const yyyy = now.getFullYear();
@@ -543,11 +498,11 @@
             const logoutBtn = document.getElementById('btn-logout-api');
             if (savedKey) {
                 document.getElementById('openrouter-api-key-input').value = savedKey;
-                text.innerText = '雙庫 + AI 已連線';
+                text.innerText = '雲端 + AI 已連線';
                 logoutBtn.classList.remove('hidden');
             } else {
                 document.getElementById('openrouter-api-key-input').value = '';
-                text.innerText = '雙庫引擎就緒';
+                text.innerText = '雲端雙庫就緒';
                 logoutBtn.classList.add('hidden');
             }
         }
@@ -565,22 +520,40 @@
             toggleApiKeyModal();
         }
 
-        // ==================== 載入雙資料庫 (recipes.json + products.json) ====================
+        // ==================== 從 Supabase 載入雙資料庫 (recipes + products) ====================
         async function loadDatabases() {
             renderDynamicTodayTimestamp();
 
-            const [recipesData, localProductsData] = await Promise.all([
-                fetch('./recipes.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []),
-                fetch('./products.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])
-            ]);
+            let fetchedRecipes = [];
+            let fetchedProducts = [];
 
-            recipesDB = Array.isArray(recipesData) ? recipesData : [];
-            baseProducts = Array.isArray(localProductsData) ? localProductsData : [];
+            if (supabaseClient) {
+                try {
+                    const [recipesRes, productsRes] = await Promise.all([
+                        supabaseClient.from('recipes').select('*').order('id', { ascending: true }),
+                        supabaseClient.from('products').select('*').order('id', { ascending: false })
+                    ]);
 
-            // 將精選核心烹飪食材置頂，並合併現有 products.json 商品
-            const coreNames = new Set(CORE_COOKING_PRODUCTS.map(p => p.name));
-            const filteredBase = baseProducts.filter(p => !coreNames.has(p.name));
-            products = [...CORE_COOKING_PRODUCTS, ...filteredBase];
+                    if (recipesRes.error) console.error('Supabase recipes 讀取錯誤:', recipesRes.error);
+                    if (productsRes.error) console.error('Supabase products 讀取錯誤:', productsRes.error);
+
+                    fetchedRecipes = Array.isArray(recipesRes.data) ? recipesRes.data : [];
+                    fetchedProducts = Array.isArray(productsRes.data) ? productsRes.data : [];
+                } catch (err) {
+                    console.error('Supabase 連線異常，自動切換本地檔案備援:', err);
+                }
+            }
+
+            // 若 Supabase 暫時無法連線或資料表為空，自動退回本地 JSON 檔案作雙重保障
+            if (fetchedRecipes.length === 0) {
+                fetchedRecipes = await fetch('./recipes.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []);
+            }
+            if (fetchedProducts.length === 0) {
+                fetchedProducts = await fetch('./products.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []);
+            }
+
+            recipesDB = fetchedRecipes;
+            products = fetchedProducts;
 
             updateSummaryStats();
             resetAndFilter();
@@ -591,11 +564,11 @@
             const entries = Object.entries(prices).filter(([_, val]) => val !== null && val !== undefined && !isNaN(val));
             if (entries.length === 0) return { minPrice: 0, maxPrice: 0, diff: 0, bestStores: [], availableCount: 0 };
 
-            const values = entries.map(([_, val]) => val);
+            const values = entries.map(([_, val]) => Number(val));
             const minPrice = Math.min(...values);
             const maxPrice = Math.max(...values);
             const diff = +(maxPrice - minPrice).toFixed(1);
-            const bestStores = entries.filter(([_, val]) => val === minPrice).map(([store]) => store);
+            const bestStores = entries.filter(([_, val]) => Number(val) === minPrice).map(([store]) => store);
 
             return { minPrice, maxPrice, diff, bestStores, availableCount: entries.length };
         }
@@ -611,13 +584,13 @@
             document.getElementById('stat-max-saving').innerText = `HK$ ${maxSaving.toFixed(1)}`;
         }
 
-        // ==================== 菜式搜尋（優先毫秒級本地食譜庫，冷門菜式自動走 AI 備援） ====================
+        // ==================== 菜式搜尋（優先 Supabase 雲端食譜庫，冷門菜式自動走 AI 備援） ====================
         function quickFillDish(dishName) {
             document.getElementById('dish-name-input').value = dishName;
             searchDish();
         }
 
-        function findRecipeInLocalDB(query) {
+        function findRecipeInDB(query) {
             const q = query.toLowerCase().trim();
             // 1. 精準匹配菜名或別名
             let exact = recipesDB.find(r =>
@@ -641,11 +614,11 @@
                 return;
             }
 
-            // 第一層：先查本地 50 道香港家常菜資料庫（0.05 秒秒出，穩定零出錯）
-            const localRecipe = findRecipeInLocalDB(dishName);
-            if (localRecipe) {
+            // 第一層：先查已從 Supabase 載入的食譜庫（秒級匹配）
+            const dbRecipe = findRecipeInDB(dishName);
+            if (dbRecipe) {
                 document.getElementById('ai-loading-box').classList.add('hidden');
-                renderRecipeResults(localRecipe, '本地食譜庫秒級匹配');
+                renderRecipeResults(dbRecipe, 'Supabase 雲端食譜庫匹配');
                 return;
             }
 
@@ -704,7 +677,7 @@
             });
 
             // 核心精選商品（id >= 900000）排最前，確保圖片與規格最標準
-            matches.sort((a, b) => (b.id >= 900000 ? 1 : 0) - (a.id >= 900000 ? 1 : 0));
+            matches.sort((a, b) => (Number(b.id) >= 900000 ? 1 : 0) - (Number(a.id) >= 900000 ? 1 : 0));
             return matches.slice(0, 5);
         }
 
@@ -767,7 +740,7 @@
         }
 
         function updateMatchedProductSelection(ingIdx, productId) {
-            currentMatchedIngredients[ingIdx].selectedProductId = parseInt(productId);
+            currentMatchedIngredients[ingIdx].selectedProductId = Number(productId);
         }
 
         function toggleAllIngredients(checked) {
@@ -894,8 +867,8 @@
                 const imgUrl = p.image || DEFAULT_FALLBACK_IMG;
 
                 const priceRows = Object.entries(STORE_NAMES).map(([key, label]) => {
-                    const price = p.prices[key];
-                    const isBest = bestStores.includes(key) && price !== null;
+                    const price = p.prices ? p.prices[key] : null;
+                    const isBest = bestStores.includes(key) && price !== null && price !== undefined;
                     return `
                         <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg ${isBest ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold' : 'text-slate-600'}">
                             <span class="text-xs flex items-center">
@@ -903,7 +876,7 @@
                                 ${isBest ? `<span class="ml-1.5 px-1.5 py-0.2 bg-emerald-600 text-white text-[10px] rounded">${availableCount > 1 ? '最抵' : '有售'}</span>` : ''}
                             </span>
                             <span class="text-sm ${isBest ? 'text-emerald-700 font-black' : ''}">
-                                ${price !== null && price !== undefined ? `HK$${price.toFixed(1)}` : '<span class="text-slate-300 text-xs">無存貨</span>'}
+                                ${price !== null && price !== undefined ? `HK$${Number(price).toFixed(1)}` : '<span class="text-slate-300 text-xs">無存貨</span>'}
                             </span>
                         </div>
                     `;
@@ -933,11 +906,11 @@
             tableBody.innerHTML = list.map(p => {
                 const { diff, bestStores } = analyzeProductPrices(p.prices);
                 const formatCell = (key) => {
-                    const price = p.prices[key];
+                    const price = p.prices ? p.prices[key] : null;
                     if (price === null || price === undefined) return `<span class="text-slate-300">--</span>`;
                     return bestStores.includes(key)
-                        ? `<span class="inline-block px-2 py-1 bg-emerald-100 text-emerald-800 font-black rounded-md">HK$${price.toFixed(1)}</span>`
-                        : `<span class="text-slate-600">HK$${price.toFixed(1)}</span>`;
+                        ? `<span class="inline-block px-2 py-1 bg-emerald-100 text-emerald-800 font-black rounded-md">HK$${Number(price).toFixed(1)}</span>`
+                        : `<span class="text-slate-600">HK$${Number(price).toFixed(1)}</span>`;
                 };
 
                 return `
@@ -966,13 +939,13 @@
         }
 
         function addToCart(productId, shouldUpdateUI = true) {
-            const item = products.find(p => p.id === productId);
+            const item = products.find(p => Number(p.id) === Number(productId));
             if (!item) return;
 
             cart.push({
                 uid: Date.now() + Math.random(),
                 product: item,
-                chosenStore: getCheapestStoreKey(item.prices) // 預設自動選取最平超市
+                chosenStore: getCheapestStoreKey(item.prices)
             });
 
             if (shouldUpdateUI) updateCartUI();
@@ -1032,7 +1005,7 @@
                 const cheapestStore = getCheapestStoreKey(p.prices);
 
                 const storeButtonsHtml = Object.entries(STORE_NAMES).map(([sKey, sLabel]) => {
-                    const price = p.prices[sKey];
+                    const price = p.prices ? p.prices[sKey] : null;
                     if (price === null || price === undefined) {
                         return `<span class="px-2 py-1 rounded text-[11px] bg-slate-100 text-slate-300 cursor-not-allowed">${sLabel} 無貨</span>`;
                     }
@@ -1041,7 +1014,7 @@
                     return `
                         <button onclick="changeCartItemStore(${idx}, '${sKey}')" 
                             class="px-2.5 py-1 rounded-lg text-xs font-bold border transition flex items-center space-x-1 ${isSelected ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'}">
-                            <span>${sLabel} $${price.toFixed(1)}</span>
+                            <span>${sLabel} $${Number(price).toFixed(1)}</span>
                             ${isCheapest ? `<span class="text-[9px] px-1 rounded ${isSelected ? 'bg-amber-400 text-slate-900' : 'bg-emerald-100 text-emerald-700'}">最抵</span>` : ''}
                         </button>
                     `;
@@ -1072,8 +1045,8 @@
             cart.forEach(entry => {
                 const p = entry.product;
                 const { maxPrice, minPrice } = analyzeProductPrices(p.prices);
-                const chosenPrice = (p.prices[entry.chosenStore] !== null && p.prices[entry.chosenStore] !== undefined)
-                    ? p.prices[entry.chosenStore]
+                const chosenPrice = (p.prices && p.prices[entry.chosenStore] !== null && p.prices[entry.chosenStore] !== undefined)
+                    ? Number(p.prices[entry.chosenStore])
                     : minPrice;
 
                 storeSubtotals[entry.chosenStore] += chosenPrice;
@@ -1112,7 +1085,7 @@
             // 按超市分組顯示 FYWexpress 取貨任務
             const grouped = { wellcome: [], parknshop: [], marketplace: [], aeon: [] };
             cart.forEach(entry => {
-                const price = entry.product.prices[entry.chosenStore] || 0;
+                const price = (entry.product.prices && entry.product.prices[entry.chosenStore]) ? Number(entry.product.prices[entry.chosenStore]) : 0;
                 grouped[entry.chosenStore].push(`${entry.product.name} ($${price.toFixed(1)})`);
             });
 
