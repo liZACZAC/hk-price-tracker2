@@ -399,8 +399,8 @@
     <script>
         // ==================== Supabase 雲端連線 (hk-price-tracker2) ====================
         const SUPABASE_URL = 'https://cjkkqzodbhgnfrfnzdue.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqa2txem9kYmhnbmZyZm56ZHVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjc0MzcsImV4cCI6MjExMTg3MzE2M30.1zijRKj755sKgcvTP0fz0o6H-PI5DBVTFMp2NF1FwmM';
-
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqa2txem9kYmhnbmZyZm56ZHVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjc0MzcsImV4cCI6MjExMTkwMzQzN30.1zijRKj755sKgcvTP0fz0o6H-PI5DBVTFMp2NF1FwmM';
+        
         let supabaseClient = null;
         if (window.supabase && SUPABASE_URL.startsWith('http')) {
             supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
