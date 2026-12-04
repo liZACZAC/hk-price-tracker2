@@ -425,63 +425,57 @@
             aeon: 'AEON'
         };
 
-        // ==================== 精準實物關鍵字配圖引擎（徹底杜絕張冠李戴） ====================
+        // ==================== 100% 穩定真實照片配圖引擎 (Wikimedia Commons) ====================
         const PRODUCT_IMAGE_MAP = [
             // 電池與日用品
-            { kw: ['電池', '金霸王'], url: 'https://loremflickr.com/400/300/aa,batteries/all', icon: 'fa-battery-full', bg: 'from-amber-500 to-yellow-600' },
-            { kw: ['漂白水', '消毒'], url: 'https://loremflickr.com/400/300/bleach,bottle,cleaning/all', icon: 'fa-pump-soap', bg: 'from-sky-500 to-blue-600' },
-            { kw: ['廚房紙', '面紙', '紙手帕', '衛生紙', '濕紙巾'], url: 'https://loremflickr.com/400/300/tissue,paper,roll/all', icon: 'fa-toilet-paper', bg: 'from-teal-500 to-emerald-600' },
-            { kw: ['洗潔精', '清潔劑', '潔廁液', '百潔布'], url: 'https://loremflickr.com/400/300/dish,soap,detergent/all', icon: 'fa-spray-can-sparkles', bg: 'from-cyan-500 to-blue-600' },
-            { kw: ['洗衣液', '洗衣珠'], url: 'https://loremflickr.com/400/300/laundry,detergent,bottle/all', icon: 'fa-jug-detergent', bg: 'from-indigo-500 to-purple-600' },
-            { kw: ['潔手液'], url: 'https://loremflickr.com/400/300/hand,soap,dispenser/all', icon: 'fa-hands-bubbles', bg: 'from-emerald-500 to-teal-600' },
-            { kw: ['牙膏', '漱口水'], url: 'https://loremflickr.com/400/300/toothpaste,toothbrush/all', icon: 'fa-tooth', bg: 'from-blue-500 to-cyan-600' },
-            { kw: ['沐浴', '洗髮'], url: 'https://loremflickr.com/400/300/shampoo,bottle/all', icon: 'fa-pump-soap', bg: 'from-rose-400 to-pink-600' },
-            { kw: ['垃圾袋', '保鮮紙', '保鮮袋'], url: 'https://loremflickr.com/400/300/plastic,wrap,kitchen/all', icon: 'fa-box-open', bg: 'from-slate-500 to-slate-700' },
-            { kw: ['衛生巾'], url: 'https://loremflickr.com/400/300/cotton,pads,care/all', icon: 'fa-heart', bg: 'from-pink-400 to-rose-500' },
-            { kw: ['剃鬚刀'], url: 'https://loremflickr.com/400/300/razor,shaving/all', icon: 'fa-scissors', bg: 'from-slate-600 to-zinc-800' },
+            { kw: ['電池', '金霸王'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Duracell_AA_batteries.jpg/400px-Duracell_AA_batteries.jpg', icon: 'fa-battery-full', bg: 'from-amber-500 to-yellow-600' },
+            { kw: ['漂白水', '消毒', '潔廁液', '清潔劑'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Cleaning_products.jpg/400px-Cleaning_products.jpg', icon: 'fa-pump-soap', bg: 'from-sky-500 to-blue-600' },
+            { kw: ['廚房紙', '面紙', '紙手帕', '衛生紙', '濕紙巾'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Toilet_paper_orientation_over.jpg/400px-Toilet_paper_orientation_over.jpg', icon: 'fa-toilet-paper', bg: 'from-teal-500 to-emerald-600' },
+            { kw: ['洗潔精', '洗衣液', '洗衣珠', '潔手液', '百潔布'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Liquid_soap_dispenser.jpg/400px-Liquid_soap_dispenser.jpg', icon: 'fa-jug-detergent', bg: 'from-indigo-500 to-purple-600' },
+            { kw: ['牙膏', '漱口水'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Toothbrush_and_toothpaste.jpg/400px-Toothbrush_and_toothpaste.jpg', icon: 'fa-tooth', bg: 'from-blue-500 to-cyan-600' },
+            { kw: ['沐浴', '洗髮'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Shampoo_bottles.jpg/400px-Shampoo_bottles.jpg', icon: 'fa-pump-soap', bg: 'from-rose-400 to-pink-600' },
+            { kw: ['垃圾袋', '保鮮紙', '保鮮袋', '衛生巾', '剃鬚刀'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Supermarket_aisle.jpg/400px-Supermarket_aisle.jpg', icon: 'fa-box-open', bg: 'from-slate-500 to-slate-700' },
 
             // 飲品與乳品
-            { kw: ['可樂', '汽水'], url: 'https://loremflickr.com/400/300/coca,cola,can/all', icon: 'fa-can-food', bg: 'from-red-600 to-rose-700' },
-            { kw: ['檸檬茶', '解茶', '茶'], url: 'https://loremflickr.com/400/300/iced,lemon,tea/all', icon: 'fa-mug-hot', bg: 'from-amber-500 to-orange-600' },
-            { kw: ['鮮奶', '低脂奶', '牛奶', '豆奶', '益力多'], url: 'https://loremflickr.com/400/300/milk,carton,bottle/all', icon: 'fa-bottle-droplet', bg: 'from-blue-400 to-indigo-500' },
-            { kw: ['寶礦力'], url: 'https://loremflickr.com/400/300/sports,drink,bottle/all', icon: 'fa-bottle-water', bg: 'from-sky-500 to-blue-600' },
+            { kw: ['可樂', '汽水'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/15-09-26-RalfR-WLC-0098.jpg/400px-15-09-26-RalfR-WLC-0098.jpg', icon: 'fa-can-food', bg: 'from-red-600 to-rose-700' },
+            { kw: ['檸檬茶', '解茶', '茶', '寶礦力'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Iced_Tea_from_flickr.jpg/400px-Iced_Tea_from_flickr.jpg', icon: 'fa-mug-hot', bg: 'from-amber-500 to-orange-600' },
+            { kw: ['鮮奶', '低脂奶', '牛奶', '豆奶', '益力多'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Milk_glass.jpg/400px-Milk_glass.jpg', icon: 'fa-bottle-droplet', bg: 'from-blue-400 to-indigo-500' },
 
             // 肉類與海鮮
-            { kw: ['雞翼', '雞中翼'], url: 'https://loremflickr.com/400/300/raw,chicken,wings/all', icon: 'fa-drumstick-bite', bg: 'from-orange-500 to-amber-600' },
-            { kw: ['雞柳', '雞扒', '雞上脾'], url: 'https://loremflickr.com/400/300/raw,chicken,breast/all', icon: 'fa-drumstick-bite', bg: 'from-amber-500 to-orange-600' },
-            { kw: ['豬扒', '排骨', '五花腩', '豬頸肉', '梅頭', '免治豬肉'], url: 'https://loremflickr.com/400/300/raw,pork,meat/all', icon: 'fa-bacon', bg: 'from-rose-500 to-red-600' },
-            { kw: ['牛肉', '肥牛', '牛腩'], url: 'https://loremflickr.com/400/300/raw,beef,steak/all', icon: 'fa-burger', bg: 'from-red-600 to-rose-800' },
-            { kw: ['臘腸', '火腿'], url: 'https://loremflickr.com/400/300/sausage,ham/all', icon: 'fa-hotdog', bg: 'from-red-500 to-orange-600' },
-            { kw: ['蝦仁', '蝦米'], url: 'https://loremflickr.com/400/300/raw,shrimp,prawns/all', icon: 'fa-shrimp', bg: 'from-orange-400 to-red-500' },
-            { kw: ['魚柳', '鯇魚', '三文魚'], url: 'https://loremflickr.com/400/300/salmon,fish,fillet/all', icon: 'fa-fish', bg: 'from-cyan-600 to-blue-700' },
-            { kw: ['魷魚', '帶子', '花蛤', '沙白蜆'], url: 'https://loremflickr.com/400/300/seafood,scallops,clams/all', icon: 'fa-fish-fins', bg: 'from-teal-500 to-cyan-700' },
+            { kw: ['雞翼', '雞中翼', '雞柳', '雞扒', '雞上脾'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Chicken_wings_raw.jpg/400px-Chicken_wings_raw.jpg', icon: 'fa-drumstick-bite', bg: 'from-orange-500 to-amber-600' },
+            { kw: ['豬扒', '排骨', '五花腩', '豬頸肉', '梅頭', '免治豬肉'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Pork_chop_raw.jpg/400px-Pork_chop_raw.jpg', icon: 'fa-bacon', bg: 'from-rose-500 to-red-600' },
+            { kw: ['牛肉', '肥牛', '牛腩'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Beef_fillet_raw.jpg/400px-Beef_fillet_raw.jpg', icon: 'fa-burger', bg: 'from-red-600 to-rose-800' },
+            { kw: ['臘腸', '火腿'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Lap_cheong.jpg/400px-Lap_cheong.jpg', icon: 'fa-hotdog', bg: 'from-red-500 to-orange-600' },
+            { kw: ['蝦仁', '蝦米'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Prawns_raw.jpg/400px-Prawns_raw.jpg', icon: 'fa-shrimp', bg: 'from-orange-400 to-red-500' },
+            { kw: ['魚柳', '鯇魚', '三文魚'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Salmon_fillet.jpg/400px-Salmon_fillet.jpg', icon: 'fa-fish', bg: 'from-cyan-600 to-blue-700' },
+            { kw: ['魷魚', '帶子', '花蛤', '沙白蜆'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Clams_on_ice.jpg/400px-Clams_on_ice.jpg', icon: 'fa-fish-fins', bg: 'from-teal-500 to-cyan-700' },
 
             // 蛋、豆品與蔬菜
-            { kw: ['雞蛋', '鹹蛋', '皮蛋'], url: 'https://loremflickr.com/400/300/eggs,carton/all', icon: 'fa-egg', bg: 'from-amber-400 to-yellow-600' },
-            { kw: ['豆腐'], url: 'https://loremflickr.com/400/300/tofu,blocks/all', icon: 'fa-cube', bg: 'from-stone-400 to-amber-600' },
-            { kw: ['薯仔'], url: 'https://loremflickr.com/400/300/potatoes,fresh/all', icon: 'fa-seedling', bg: 'from-yellow-600 to-amber-700' },
-            { kw: ['番茄'], url: 'https://loremflickr.com/400/300/tomatoes,fresh/all', icon: 'fa-apple-whole', bg: 'from-red-500 to-rose-600' },
-            { kw: ['西蘭花'], url: 'https://loremflickr.com/400/300/broccoli,fresh/all', icon: 'fa-leaf', bg: 'from-emerald-600 to-green-700' },
-            { kw: ['菜心', '芥蘭', '白菜', '通菜', '椰菜', '娃娃菜', '西芹', '荷蘭豆'], url: 'https://loremflickr.com/400/300/bok,choy,green,vegetables/all', icon: 'fa-leaf', bg: 'from-green-500 to-emerald-700' },
-            { kw: ['青瓜', '翠玉瓜', '涼瓜', '節瓜', '冬瓜'], url: 'https://loremflickr.com/400/300/cucumber,zucchini/all', icon: 'fa-seedling', bg: 'from-lime-500 to-green-600' },
-            { kw: ['茄子'], url: 'https://loremflickr.com/400/300/eggplant,fresh/all', icon: 'fa-seedling', bg: 'from-purple-600 to-indigo-700' },
-            { kw: ['紅蘿蔔'], url: 'https://loremflickr.com/400/300/carrots,fresh/all', icon: 'fa-carrot', bg: 'from-orange-500 to-amber-600' },
-            { kw: ['洋蔥'], url: 'https://loremflickr.com/400/300/onions,fresh/all', icon: 'fa-circle-dot', bg: 'from-amber-500 to-yellow-700' },
-            { kw: ['蒜頭'], url: 'https://loremflickr.com/400/300/garlic,bulbs/all', icon: 'fa-seedling', bg: 'from-stone-400 to-stone-600' },
-            { kw: ['生薑', '蓮藕'], url: 'https://loremflickr.com/400/300/ginger,root/all', icon: 'fa-seedling', bg: 'from-amber-600 to-yellow-800' },
-            { kw: ['青蔥'], url: 'https://loremflickr.com/400/300/green,onions,scallions/all', icon: 'fa-leaf', bg: 'from-green-500 to-teal-600' },
-            { kw: ['金針菇', '蘑菇', '冬菇', '黑木耳'], url: 'https://loremflickr.com/400/300/mushrooms,fresh/all', icon: 'fa-cloud', bg: 'from-stone-500 to-amber-700' },
-            { kw: ['三色椒'], url: 'https://loremflickr.com/400/300/bell,peppers/all', icon: 'fa-pepper-hot', bg: 'from-red-500 to-yellow-500' },
-            { kw: ['銀芽'], url: 'https://loremflickr.com/400/300/bean,sprouts/all', icon: 'fa-seedling', bg: 'from-lime-400 to-emerald-600' },
+            { kw: ['雞蛋', '鹹蛋', '皮蛋'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Chicken_eggs_in_carton.jpg/400px-Chicken_eggs_in_carton.jpg', icon: 'fa-egg', bg: 'from-amber-400 to-yellow-600' },
+            { kw: ['豆腐'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Tofu_4.jpg/400px-Tofu_4.jpg', icon: 'fa-cube', bg: 'from-stone-400 to-amber-600' },
+            { kw: ['薯仔'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/400px-Patates.jpg', icon: 'fa-seedling', bg: 'from-yellow-600 to-amber-700' },
+            { kw: ['番茄'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/400px-Tomato_je.jpg', icon: 'fa-apple-whole', bg: 'from-red-500 to-rose-600' },
+            { kw: ['西蘭花'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/400px-Broccoli_and_cross_section_edit.jpg', icon: 'fa-leaf', bg: 'from-emerald-600 to-green-700' },
+            { kw: ['菜心', '芥蘭', '白菜', '通菜', '椰菜', '娃娃菜', '西芹', '荷蘭豆'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bok_choy.jpg/400px-Bok_choy.jpg', icon: 'fa-leaf', bg: 'from-green-500 to-emerald-700' },
+            { kw: ['青瓜', '翠玉瓜', '涼瓜', '節瓜', '冬瓜'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/400px-ARS_cucumber.jpg', icon: 'fa-seedling', bg: 'from-lime-500 to-green-600' },
+            { kw: ['茄子'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Solanum_melongena_24_08_2012_%281%29.JPG/400px-Solanum_melongena_24_08_2012_%281%29.JPG', icon: 'fa-seedling', bg: 'from-purple-600 to-indigo-700' },
+            { kw: ['紅蘿蔔'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/400px-Vegetable-Carrot-Bundle-wStalks.jpg', icon: 'fa-carrot', bg: 'from-orange-500 to-amber-600' },
+            { kw: ['洋蔥'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Onion_on_White.JPG/400px-Onion_on_White.JPG', icon: 'fa-circle-dot', bg: 'from-amber-500 to-yellow-700' },
+            { kw: ['蒜頭'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Garlic_bulbs_and_cloves.jpg/400px-Garlic_bulbs_and_cloves.jpg', icon: 'fa-seedling', bg: 'from-stone-400 to-stone-600' },
+            { kw: ['生薑', '蓮藕'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Ginger_root.jpg/400px-Ginger_root.jpg', icon: 'fa-seedling', bg: 'from-amber-600 to-yellow-800' },
+            { kw: ['青蔥'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Scallions.jpg/400px-Scallions.jpg', icon: 'fa-leaf', bg: 'from-green-500 to-teal-600' },
+            { kw: ['金針菇', '蘑菇', '冬菇', '黑木耳'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Champignon_button_mushroom.jpg/400px-Champignon_button_mushroom.jpg', icon: 'fa-cloud', bg: 'from-stone-500 to-amber-700' },
+            { kw: ['三色椒'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Bell_peppers.jpg/400px-Bell_peppers.jpg', icon: 'fa-pepper-hot', bg: 'from-red-500 to-yellow-500' },
+            { kw: ['銀芽'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Mung_bean_sprouts.jpg/400px-Mung_bean_sprouts.jpg', icon: 'fa-seedling', bg: 'from-lime-400 to-emerald-600' },
 
             // 調味料、米麵與罐頭
-            { kw: ['生抽', '老抽', '蒸魚豉油', '蠔油'], url: 'https://loremflickr.com/400/300/soy,sauce,bottle/all', icon: 'fa-bottle-droplet', bg: 'from-amber-800 to-stone-900' },
-            { kw: ['花生油', '芝麻油'], url: 'https://loremflickr.com/400/300/cooking,oil,bottle/all', icon: 'fa-bottle-droplet', bg: 'from-yellow-500 to-amber-600' },
-            { kw: ['幼鹽', '砂糖', '粟粉'], url: 'https://loremflickr.com/400/300/sugar,salt,flour/all', icon: 'fa-jar', bg: 'from-slate-400 to-slate-600' },
-            { kw: ['番茄醬', '豆瓣醬', '沙爹醬', '柱侯醬', 'XO醬', '黑椒汁', '咖喱', '豆豉', '腐乳', '米酒', '香醋'], url: 'https://loremflickr.com/400/300/chili,sauce,jar/all', icon: 'fa-jar', bg: 'from-red-600 to-amber-700' },
-            { kw: ['香米'], url: 'https://loremflickr.com/400/300/jasmine,rice,bag/all', icon: 'fa-bowl-rice', bg: 'from-amber-500 to-yellow-600' },
-            { kw: ['即食麵', '意粉', '粉絲', '沙河粉', '蝦子麵'], url: 'https://loremflickr.com/400/300/noodles,pasta/all', icon: 'fa-bowl-food', bg: 'from-orange-400 to-amber-600' },
-            { kw: ['菠蘿', '粟米蓉', '椰漿', '清雞湯', '紫菜'], url: 'https://loremflickr.com/400/300/canned,food,soup/all', icon: 'fa-can-food', bg: 'from-yellow-500 to-orange-600' }
+            { kw: ['生抽', '老抽', '蒸魚豉油', '蠔油'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Soy_sauce_in_a_bowl.jpg/400px-Soy_sauce_in_a_bowl.jpg', icon: 'fa-bottle-droplet', bg: 'from-amber-800 to-stone-900' },
+            { kw: ['花生油', '芝麻油'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Olive_oil_from_Oneglia.jpg/400px-Olive_oil_from_Oneglia.jpg', icon: 'fa-bottle-droplet', bg: 'from-yellow-500 to-amber-600' },
+            { kw: ['幼鹽', '砂糖', '粟粉'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Sugar_2xmacro.jpg/400px-Sugar_2xmacro.jpg', icon: 'fa-jar', bg: 'from-slate-400 to-slate-600' },
+            { kw: ['番茄醬', '豆瓣醬', '沙爹醬', '柱侯醬', 'XO醬', '黑椒汁', '咖喱', '豆豉', '腐乳', '米酒', '香醋'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Ketchup_bowl.jpg/400px-Ketchup_bowl.jpg', icon: 'fa-jar', bg: 'from-red-600 to-amber-700' },
+            { kw: ['香米'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/White%2C_Brown%2C_Red_%26_Wild_rice.jpg/400px-White%2C_Brown%2C_Red_%26_Wild_rice.jpg', icon: 'fa-bowl-rice', bg: 'from-amber-500 to-yellow-600' },
+            { kw: ['即食麵', '意粉', '粉絲', '沙河粉', '蝦子麵'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Mama_instant_noodle_block.jpg/400px-Mama_instant_noodle_block.jpg', icon: 'fa-bowl-food', bg: 'from-orange-400 to-amber-600' },
+            { kw: ['菠蘿', '粟米蓉', '椰漿', '清雞湯', '紫菜'], url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Pineapple_and_cross_section.jpg/400px-Pineapple_and_cross_section.jpg', icon: 'fa-can-food', bg: 'from-yellow-500 to-orange-600' }
         ];
 
         function getSmartProductMedia(product) {
@@ -489,13 +483,13 @@
             const matched = PRODUCT_IMAGE_MAP.find(entry => entry.kw.some(k => name.includes(k)));
             if (matched) {
                 return {
-                    url: `${matched.url}?lock=${product.id}`,
+                    url: matched.url,
                     icon: matched.icon,
                     bg: matched.bg
                 };
             }
             return {
-                url: `https://loremflickr.com/400/300/grocery,supermarket/all?lock=${product.id}`,
+                url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Supermarket_aisle.jpg/400px-Supermarket_aisle.jpg',
                 icon: 'fa-basket-shopping',
                 bg: 'from-emerald-500 to-teal-700'
             };
