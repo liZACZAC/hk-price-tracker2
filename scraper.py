@@ -50,6 +50,17 @@ def extract_core_keywords(product_name: str, brand: str = "") -> list[str]:
     return keywords
 
 
+
+def infer_category(cat1: str, cat2: str, name: str) -> str:
+    text = f"{cat1} {cat2} {name}".lower()
+    if any(k in text for k in ["新鮮", "肉類", "家禽", "海鮮", "魚", "蔬菜", "水果", "生果", "蛋", "豆腐", "急凍", "水餃", "點心"]):
+        return "fresh"
+    if any(k in text for k in ["飲品", "飲料", "水", "茶", "咖啡", "果汁", "汽水", "牛奶", "鮮奶", "豆奶", "乳品", "益力多", "啤酒"]):
+        return "drinks"
+    if any(k in text for k in ["紙巾", "面紙", "卷紙", "清潔", "洗衣", "洗潔精", "漂白", "牙膏", "沐浴", "洗髮", "潔手", "電池", "日用", "衛生"]):
+        return "daily"
+    return "food"
+
 def discover_cc_csv_urls() -> list[str]:
     """優先鎖定消委會繁體中文開放數據 CSV"""
     discovered = [
@@ -169,9 +180,14 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
         full_title = f"{brand} {name}".strip() if brand and brand not in name else name
         group_key = item_code if item_code else normalize_text(full_title)
 
+        cat1 = (row.get("貨品分類1") or "").strip()
+        cat2 = (row.get("貨品分類2") or "").strip()
+
         if group_key not in catalog:
             catalog[group_key] = {
                 "title": full_title,
+                "brand": brand or "精選",
+                "category": infer_category(cat1, cat2, full_title),
                 "norm_title": normalize_text(full_title),
                 "prices": {},
             }
@@ -264,8 +280,30 @@ def run_daily_sync():
             batch = updated_records[i : i + batch_size]
             supabase.table("products").upsert(batch).execute()
 
+    # 自動把消委會「網上價格一覽通」中尚未收錄的新商品匯入 Supabase（每日自動擴充商品庫！）
+    existing_norm_names = {normalize_text(p.get("name", "")) for p in db_products}
+    next_id = max([int(p["id"]) for p in db_products if p.get("id") is not None] or [0]) + 1
+    new_cc_items = []
+    for entry in cc_catalog:
+        if len(entry["prices"]) >= 2 and entry["norm_title"] not in existing_norm_names:
+            existing_norm_names.add(entry["norm_title"])
+            new_cc_items.append({
+                "id": next_id,
+                "name": entry["title"],
+                "brand": entry.get("brand", "精選"),
+                "category": entry.get("category", "food"),
+                "prices": entry["prices"],
+                "updated_at": now_iso,
+            })
+            next_id += 1
+
+    if new_cc_items:
+        for i in range(0, len(new_cc_items), 100):
+            supabase.table("products").insert(new_cc_items[i : i + 100]).execute()
+        print(f"自動擴充商品庫：成功從消委會新增 {len(new_cc_items)} 件全新跨店商品！")
+
     print(
-        f"同步完成！成功匹配消委會真實格價：{cc_matched_count} / {len(db_products)} 件商品，時間戳已更新為 {now_iso}"
+        f"同步完成！匹配現有商品：{cc_matched_count} 件，新增商品：{len(new_cc_items)} 件，時間戳已更新為 {now_iso}"
     )
 
 
