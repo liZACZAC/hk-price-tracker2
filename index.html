@@ -645,6 +645,32 @@
             toggleApiKeyModal();
         }
 
+        // ==================== 突破 Supabase 1,000 筆上限的分頁讀取函式 ====================
+        async function fetchAllFromSupabase(tableName) {
+            let allRows = [];
+            const pageSize = 1000;
+            let start = 0;
+
+            while (true) {
+                const { data, error } = await supabaseClient
+                    .from(tableName)
+                    .select('*')
+                    .order('id', { ascending: true })
+                    .range(start, start + pageSize - 1);
+
+                if (error) {
+                    console.error(`Supabase ${tableName} 讀取錯誤:`, error);
+                    break;
+                }
+                if (!data || data.length === 0) break;
+
+                allRows = allRows.concat(data);
+                if (data.length < pageSize) break;
+                start += pageSize;
+            }
+            return allRows;
+        }
+
         // ==================== 從 Supabase 載入雙資料庫 (recipes + products) ====================
         async function loadDatabases() {
             renderDynamicTodayTimestamp();
@@ -654,16 +680,10 @@
 
             if (supabaseClient) {
                 try {
-                    const [recipesRes, productsRes] = await Promise.all([
-                        supabaseClient.from('recipes').select('*').order('id', { ascending: true }),
-                        supabaseClient.from('products').select('*').order('id', { ascending: true })
+                    [fetchedRecipes, fetchedProducts] = await Promise.all([
+                        fetchAllFromSupabase('recipes'),
+                        fetchAllFromSupabase('products')
                     ]);
-
-                    if (recipesRes.error) console.error('Supabase recipes 讀取錯誤:', recipesRes.error);
-                    if (productsRes.error) console.error('Supabase products 讀取錯誤:', productsRes.error);
-
-                    fetchedRecipes = Array.isArray(recipesRes.data) ? recipesRes.data : [];
-                    fetchedProducts = Array.isArray(productsRes.data) ? productsRes.data : [];
                 } catch (err) {
                     console.error('Supabase 連線異常，自動切換本地檔案備援:', err);
                 }
