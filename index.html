@@ -523,17 +523,92 @@
             { kw: ['菠蘿', '粟米蓉', '椰漿', '清雞湯', '紫菜'], q: 'Swanson chicken broth canned food', icon: 'fa-can-food', bg: 'from-yellow-500 to-orange-600' }
         ];
 
+        const CATEGORY_STYLE_MAP = {
+            fresh: { icon: 'fa-leaf', bg: 'from-emerald-500 to-green-700' },
+            frozen: { icon: 'fa-snowflake', bg: 'from-sky-500 to-indigo-600' },
+            food: { icon: 'fa-bowl-rice', bg: 'from-amber-600 to-orange-700' },
+            snacks: { icon: 'fa-cookie-bite', bg: 'from-orange-500 to-amber-600' },
+            drinks: { icon: 'fa-bottle-droplet', bg: 'from-blue-500 to-cyan-600' },
+            alcohol: { icon: 'fa-beer-mug-empty', bg: 'from-amber-600 to-yellow-700' },
+            daily: { icon: 'fa-pump-soap', bg: 'from-teal-500 to-emerald-600' },
+            personal: { icon: 'fa-heart', bg: 'from-rose-400 to-pink-600' }
+        };
+
+        // 僅對無品牌包裝的「生鮮蔬果、鮮肉海鮮」使用通用實物圖，其餘包裝商品一律以真實品牌及品名搜尋包裝圖
+        const FRESH_RAW_IMAGE_MAP = [
+            { kw: ['雞翼', '雞中翼'], q: 'raw chicken wings fresh', icon: 'fa-drumstick-bite', bg: 'from-orange-500 to-amber-600' },
+            { kw: ['雞柳', '雞扒', '雞上脾'], q: 'raw chicken breast fillet', icon: 'fa-drumstick-bite', bg: 'from-amber-500 to-orange-600' },
+            { kw: ['豬扒', '排骨', '五花腩', '豬頸肉', '梅頭', '免治豬肉'], q: 'raw pork chops fresh meat', icon: 'fa-bacon', bg: 'from-rose-500 to-red-600' },
+            { kw: ['牛肉', '肥牛', '牛腩'], q: 'raw beef slices fresh meat', icon: 'fa-burger', bg: 'from-red-600 to-rose-800' },
+            { kw: ['蝦仁', '蝦米'], q: 'fresh raw peeled shrimp prawns', icon: 'fa-shrimp', bg: 'from-orange-400 to-red-500' },
+            { kw: ['魚柳', '鯇魚', '三文魚'], q: 'fresh raw salmon fish fillet', icon: 'fa-fish', bg: 'from-cyan-600 to-blue-700' },
+            { kw: ['魷魚', '帶子', '花蛤', '沙白蜆'], q: 'fresh clams scallops seafood', icon: 'fa-fish-fins', bg: 'from-teal-500 to-cyan-700' },
+            { kw: ['薯仔'], q: 'fresh yellow potatoes', icon: 'fa-seedling', bg: 'from-yellow-600 to-amber-700' },
+            { kw: ['番茄'], q: 'fresh red tomatoes', icon: 'fa-apple-whole', bg: 'from-red-500 to-rose-600' },
+            { kw: ['西蘭花'], q: 'fresh green broccoli', icon: 'fa-leaf', bg: 'from-emerald-600 to-green-700' },
+            { kw: ['菜心', '芥蘭', '白菜', '通菜', '椰菜', '娃娃菜', '西芹', '荷蘭豆'], q: 'fresh choy sum bok choy vegetables', icon: 'fa-leaf', bg: 'from-green-500 to-emerald-700' },
+            { kw: ['青瓜', '翠玉瓜', '涼瓜', '節瓜', '冬瓜'], q: 'fresh green cucumber zucchini', icon: 'fa-seedling', bg: 'from-lime-500 to-green-600' },
+            { kw: ['茄子'], q: 'fresh purple eggplant', icon: 'fa-seedling', bg: 'from-purple-600 to-indigo-700' },
+            { kw: ['紅蘿蔔'], q: 'fresh orange carrots', icon: 'fa-carrot', bg: 'from-orange-500 to-amber-600' },
+            { kw: ['洋蔥'], q: 'fresh yellow onions', icon: 'fa-circle-dot', bg: 'from-amber-500 to-yellow-700' },
+            { kw: ['蒜頭'], q: 'fresh white garlic bulbs', icon: 'fa-seedling', bg: 'from-stone-400 to-stone-600' },
+            { kw: ['生薑', '蓮藕'], q: 'fresh ginger root', icon: 'fa-seedling', bg: 'from-amber-600 to-yellow-800' },
+            { kw: ['青蔥'], q: 'fresh green scallions spring onions', icon: 'fa-leaf', bg: 'from-green-500 to-teal-600' },
+            { kw: ['金針菇', '蘑菇', '冬菇', '黑木耳'], q: 'fresh mushrooms shiitake enoki', icon: 'fa-cloud', bg: 'from-stone-500 to-amber-700' },
+            { kw: ['三色椒'], q: 'fresh red yellow green bell peppers', icon: 'fa-pepper-hot', bg: 'from-red-500 to-yellow-500' },
+            { kw: ['銀芽'], q: 'fresh mung bean sprouts', icon: 'fa-seedling', bg: 'from-lime-400 to-emerald-600' }
+        ];
+
+        function buildCleanProductQuery(product) {
+            const name = (product.name || '').trim();
+            const brand = (product.brand || '').trim();
+            // 移除規格數字（如 330毫升 x 6、946毫升、800克），保留核心商品名稱提高命中真實包裝率
+            let coreName = name
+                .replace(/[-–—]\s*(罐裝|樽裝|支裝|盒裝|袋裝|包|瓶裝)/g, ' ')
+                .replace(/\d+(?:\.\d+)?\s*(?:毫升|公升|克|公斤|安士|片|包|罐|支|隻|裝|粒|個|ml|l|g|kg|oz)/gi, ' ')
+                .replace(/[xX×]\s*\d+/g, ' ')
+                .replace(/[()（）]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            if (brand && brand !== '精選' && brand !== '本地' && brand !== '新鮮' && !coreName.startsWith(brand)) {
+                return `${brand} ${coreName} 香港`;
+            }
+            return `${coreName} 香港`;
+        }
+
         function getSmartProductMedia(product) {
             const name = product.name || '';
-            const matched = PRODUCT_IMAGE_MAP.find(entry => entry.kw.some(k => name.includes(k)));
-            const searchQuery = matched ? matched.q : `${product.brand || ''} ${name}`;
+            const catStyle = CATEGORY_STYLE_MAP[product.category] || { icon: 'fa-basket-shopping', bg: 'from-emerald-500 to-teal-700' };
+
+            // 1. 如果是生鮮蔬果肉類，優先匹配生鮮圖
+            if (product.category === 'fresh') {
+                const freshMatch = FRESH_RAW_IMAGE_MAP.find(entry => entry.kw.some(k => name.includes(k)));
+                if (freshMatch) {
+                    return {
+                        url: `https://tse2.mm.bing.net/th?q=${encodeURIComponent(freshMatch.q)}&w=400&h=300&c=7&rs=1&p=0`,
+                        icon: freshMatch.icon,
+                        bg: freshMatch.bg
+                    };
+                }
+            }
+
+            // 2. 其他具體品牌包裝商品：直接用「品牌 + 核心品名 + 香港」查詢，讓每件商品各自顯示真實香港包裝圖
+            const searchQuery = buildCleanProductQuery(product);
             const encodedQ = encodeURIComponent(searchQuery);
 
             return {
                 url: `https://tse2.mm.bing.net/th?q=${encodedQ}&w=400&h=300&c=7&rs=1&p=0`,
-                icon: matched ? matched.icon : 'fa-basket-shopping',
-                bg: matched ? matched.bg : 'from-emerald-500 to-teal-700'
+                icon: catStyle.icon,
+                bg: catStyle.bg
             };
+        }
+
+        function handleProductImgLoad(imgEl) {
+            // 若 Bing 回傳無效占位小圖（寬或高小於 90px），自動隱藏並顯示乾淨的品牌漸層卡片
+            if (imgEl.naturalWidth < 90 || imgEl.naturalHeight < 90) {
+                imgEl.style.display = 'none';
+            }
         }
 
         // ==================== 讀取資料庫真實價格（由每日爬蟲自動更新） ====================
@@ -697,7 +772,16 @@
             }
 
             recipesDB = fetchedRecipes;
-            products = fetchedProducts;
+            products = fetchedProducts.map(p => {
+                const n = (p.name || '');
+                if (/(牛奶|鮮奶|豆奶|飲品|飲料)/.test(n) && !/(啤酒|紅酒|白酒)/.test(n)) {
+                    return { ...p, category: 'drinks' };
+                }
+                if (/(雪糕|雪條|甜筒)/.test(n)) {
+                    return { ...p, category: 'frozen' };
+                }
+                return p;
+            });
             updateTimestampFromDatabase(products);
 
             updateSummaryStats();
@@ -1121,8 +1205,9 @@
                                 <p class="text-xs font-bold tracking-wide opacity-90">${p.brand || '精選商品'}</p>
                             </div>
                             <img src="${media.url}" alt="${p.name}" loading="lazy" 
+                                onload="handleProductImgLoad(this);"
                                 onerror="this.style.display='none';" 
-                                class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
+                                class="absolute inset-0 w-full h-full object-contain bg-white p-2 transition-opacity duration-300">
                             ${diff > 0 ? `<span class="best-price-badge absolute top-3 right-3 bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full shadow z-10">最多省 $${diff.toFixed(1)}</span>` : ''}
                             <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 z-10">
                                 <span class="bg-slate-900/75 text-white text-xs px-2 py-0.5 rounded truncate">${p.brand || '精選'}</span>
