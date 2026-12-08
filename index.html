@@ -73,7 +73,7 @@
 
     <!-- 數據概覽區 -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
                     <i class="fa-solid fa-tags"></i>
@@ -84,16 +84,6 @@
                         <p id="stat-total-items" class="text-2xl font-black text-slate-800">--</p>
                         <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">今日已更新</span>
                     </div>
-                </div>
-            </div>
-            
-            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex items-center space-x-4">
-                <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-piggy-bank"></i>
-                </div>
-                <div>
-                    <p class="text-xs text-slate-500">單件最高跨店價差</p>
-                    <p id="stat-max-saving" class="text-2xl font-black text-emerald-600">--</p>
                 </div>
             </div>
 
@@ -116,8 +106,8 @@
                 <div class="flex items-center space-x-2.5">
                     <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xl"></i>
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold">AI 煮餸食譜拆解與一鍵跨店買餸</h2>
-                        <p class="text-xs text-indigo-100">輸入想煮的菜式（支援 300+ 道香港家常菜），自動匹配食材與調味料並配對最平超市</p>
+                        <h2 class="text-base sm:text-lg font-bold">AI 煮餸食譜及一鍵跨店買餸</h2>
+                        <p class="text-xs text-indigo-100">輸入想煮的菜式，自動匹配食材與調味料並配對最平超市</p>
                     </div>
                 </div>
                 <span class="text-[11px] bg-white/15 px-3 py-1 rounded-full self-start sm:self-center">
@@ -132,13 +122,9 @@
                             oninput="handleDishKeywordInput()"
                             onkeydown="if(event.key==='Enter') searchDish()"
                             class="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
-                        <button id="btn-db-search" onclick="searchDish()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm whitespace-nowrap">
+                        <button id="btn-db-search" onclick="searchDish()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm whitespace-nowrap">
                             <i class="fa-solid fa-magnifying-glass"></i>
-                            <span>搜尋食譜庫</span>
-                        </button>
-                        <button id="btn-ai-generate" onclick="generateDishWithAI()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-black rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm whitespace-nowrap">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span>AI 尋找菜單</span>
+                            <span>搜尋</span>
                         </button>
                     </div>
 
@@ -162,7 +148,7 @@
                             <span id="db-candidates-title" class="text-xs sm:text-sm font-bold text-slate-800"></span>
                         </div>
                         <button onclick="generateDishWithAI()" class="text-xs font-bold text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-3 py-1.5 rounded-lg transition self-start sm:self-center">
-                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>找不到想要的？改用 AI 尋找菜單
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>找不到想要的？引用 AI 尋找菜單
                         </button>
                     </div>
                     <div id="db-recipe-candidates-list" class="flex flex-wrap gap-2"></div>
@@ -178,7 +164,7 @@
                         <div>
                             <div class="flex items-center space-x-2">
                                 <h3 class="font-bold text-slate-800 text-base" id="ai-dish-title"></h3>
-                                <span id="recipe-source-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">精準食譜庫匹配</span>
+                                
                             </div>
                             <p class="text-xs text-slate-500 mt-0.5" id="ai-dish-summary"></p>
                         </div>
@@ -242,9 +228,13 @@
                 <div class="flex flex-wrap gap-2" id="category-filters">
                     <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition">全部商品</button>
                     <button onclick="setCategory('fresh')" data-cat="fresh" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">生鮮蔬果肉類</button>
-                    <button onclick="setCategory('food')" data-cat="food" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">糧油與調味料</button>
-                    <button onclick="setCategory('drinks')" data-cat="drinks" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">飲料與乳品</button>
-                    <button onclick="setCategory('daily')" data-cat="daily" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">日用品與清潔</button>
+                    <button onclick="setCategory('frozen')" data-cat="frozen" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">急凍及冷藏</button>
+                    <button onclick="setCategory('food')" data-cat="food" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">糧油雜貨麵食</button>
+                    <button onclick="setCategory('snacks')" data-cat="snacks" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">零食餅乾糖果</button>
+                    <button onclick="setCategory('drinks')" data-cat="drinks" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">飲品及乳製品</button>
+                    <button onclick="setCategory('alcohol')" data-cat="alcohol" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">酒類飲品</button>
+                    <button onclick="setCategory('daily')" data-cat="daily" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">家居清潔紙品</button>
+                    <button onclick="setCategory('personal')" data-cat="personal" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">個人護理母嬰</button>
                 </div>
 
                 <label class="inline-flex items-center space-x-2 cursor-pointer select-none text-sm text-slate-600 hover:text-emerald-700">
@@ -445,7 +435,30 @@
         };
 
         // ==================== 100% 精準實物縮圖配對引擎 (Bing Product Thumbnail API) ====================
+        const CATEGORY_LABELS = {
+            fresh: '生鮮蔬果肉類',
+            frozen: '急凍及冷藏',
+            food: '糧油雜貨麵食',
+            snacks: '零食餅乾糖果',
+            drinks: '飲品及乳製品',
+            alcohol: '酒類飲品',
+            daily: '家居清潔紙品',
+            personal: '個人護理母嬰'
+        };
+
         const PRODUCT_IMAGE_MAP = [
+            // 零食、點心麵與酒類（優先匹配）
+            { kw: ['點心麵', '童星'], q: 'Baby Star crispy ramen snack pack', icon: 'fa-cookie-bite', bg: 'from-amber-500 to-red-500' },
+            { kw: ['薯片', '脆片', '蝦條', '粟一燒', '薯格', '爆谷'], q: 'Calbee potato chips snack bag', icon: 'fa-cookie-bite', bg: 'from-orange-500 to-amber-600' },
+            { kw: ['餅乾', '威化', '曲奇', '蛋卷'], q: 'assorted biscuits cookies pack', icon: 'fa-cookie', bg: 'from-amber-600 to-yellow-700' },
+            { kw: ['朱古力', '巧克力', '糖果', '軟糖'], q: 'chocolate bar candy pack', icon: 'fa-candy-cane', bg: 'from-rose-500 to-purple-700' },
+            { kw: ['果仁', '杏仁', '腰果', '花生', '開心果'], q: 'roasted mixed nuts snack pack', icon: 'fa-seedling', bg: 'from-amber-700 to-stone-800' },
+            { kw: ['啤酒', '生啤', '黑啤', '嘉士伯', '藍妹', '喜力', '青島', '朝日', '麒麟'], q: 'beer cans pack cold', icon: 'fa-beer-mug-empty', bg: 'from-amber-500 to-yellow-600' },
+            { kw: ['紅酒', '白酒', '葡萄酒', '清酒', '梅酒', '威士忌'], q: 'red wine sake bottle', icon: 'fa-wine-bottle', bg: 'from-purple-700 to-rose-900' },
+            { kw: ['水餃', '餃子', '雲吞', '燒賣', '蝦餃', '湯圓'], q: 'frozen Chinese dumplings siu mai pack', icon: 'fa-snowflake', bg: 'from-sky-500 to-indigo-600' },
+            { kw: ['雪糕', '雪條', '甜筒'], q: 'ice cream tub bars', icon: 'fa-ice-cream', bg: 'from-pink-400 to-purple-500' },
+            { kw: ['芝士', '牛油', '乳酪'], q: 'cheddar cheese slices butter block', icon: 'fa-cheese', bg: 'from-yellow-400 to-amber-500' },
+            { kw: ['尿片', '紙尿片'], q: 'baby diapers pack', icon: 'fa-baby', bg: 'from-sky-400 to-blue-500' },
             // 電池與日用品
             { kw: ['電池', '金霸王'], q: 'Duracell AA batteries pack', icon: 'fa-battery-full', bg: 'from-amber-500 to-yellow-600' },
             { kw: ['漂白水', '消毒'], q: 'Clorox bleach bottle', icon: 'fa-pump-soap', bg: 'from-sky-500 to-blue-600' },
@@ -558,7 +571,7 @@
             }
             const bannerText = document.getElementById('daily-banner-text');
             if (bannerText) {
-                bannerText.innerText = `已透過每日自動爬蟲 (${syncStr}) 同步消委會「網上價格一覽通」最新四店超市價格`;
+                bannerText.innerText = `已透過每日自動爬蟲 (${syncStr})四店超市價格`;
             }
             const tableHint = document.getElementById('table-timestamp-hint');
             if (tableHint) {
@@ -688,12 +701,7 @@
         function updateSummaryStats() {
             document.getElementById('stat-total-items').innerText = `${products.length} 件`;
 
-            let maxSaving = 0;
-            products.forEach(p => {
-                const { diff } = analyzeProductPrices(p.prices);
-                if (diff > maxSaving) maxSaving = diff;
-            });
-            document.getElementById('stat-max-saving').innerText = `HK$ ${maxSaving.toFixed(1)}`;
+
         }
 
         // ==================== 菜式關鍵字搜尋數據庫 + 手動觸發 AI 尋找菜單 ====================
@@ -868,7 +876,7 @@
 
         function renderRecipeResults(recipeData, sourceLabel) {
             document.getElementById('ai-dish-title').innerText = `🍳 「${recipeData.dish}」所需材料與調味料清單`;
-            document.getElementById('recipe-source-badge').innerText = sourceLabel;
+            
             document.getElementById('ai-dish-summary').innerText = recipeData.summary || '';
 
             currentMatchedIngredients = (recipeData.items || []).map((item, idx) => {
@@ -1096,7 +1104,10 @@
                                 onerror="this.style.display='none';" 
                                 class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300">
                             ${diff > 0 ? `<span class="best-price-badge absolute top-3 right-3 bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full shadow z-10">最多省 $${diff.toFixed(1)}</span>` : ''}
-                            <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-xs px-2 py-0.5 rounded max-w-[85%] truncate z-10">${p.brand || '精選'}</span>
+                            <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 z-10">
+                                <span class="bg-slate-900/75 text-white text-xs px-2 py-0.5 rounded truncate">${p.brand || '精選'}</span>
+                                <span class="bg-white/90 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded shrink-0">${CATEGORY_LABELS[p.category] || '糧油雜貨'}</span>
+                            </div>
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
                             <div>
