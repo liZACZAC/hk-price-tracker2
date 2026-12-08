@@ -51,8 +51,10 @@ def extract_core_keywords(product_name: str, brand: str = "") -> list[str]:
 
 
 def discover_cc_csv_urls() -> list[str]:
-    """透過香港政府資料一線通 (data.gov.hk) API 動態獲取消委會網上價格一覽通最新繁體中文 CSV 網址"""
-    discovered = []
+    """優先鎖定消委會繁體中文開放數據 CSV"""
+    discovered = [
+        "https://online-price-watch.consumer.org.hk/opw/opendata/pricewatch_zh-Hant.csv",
+    ]
     search_apis = [
         "https://data.gov.hk/tc-data/api/3/action/package_show?id=consumer-council-online-price-watch",
         "https://data.gov.hk/tc-data/api/3/action/package_search?q=online-price-watch",
@@ -71,43 +73,22 @@ def discover_cc_csv_urls() -> list[str]:
                     fmt = str(res.get("format", "")).upper()
                     url = res.get("url", "")
                     if url and ("CSV" in fmt or url.lower().endswith(".csv")):
-                        if url not in discovered:
+                        if url not in discovered and not url.lower().endswith(("_en.csv", "_sc.csv", "zh-hans.csv")):
                             discovered.append(url)
-            if discovered:
+            if len(discovered) > 1:
                 break
         except Exception as e:
             print(f"查詢 data.gov.hk API 失敗 ({api_url}): {e}")
 
-    # 優先把繁體中文版 (_tc.csv) 排到最前面！
-    tc_urls = [u for u in discovered if "_tc" in u.lower() or "tc" in u.lower()]
-    other_urls = [u for u in discovered if u not in tc_urls]
-    ordered = tc_urls + other_urls
-
-    fallback_urls = [
-        "https://online-price-watch.consumer.org.hk/opw/opendata/pricewatch_tc.csv",
-        "https://online-price-watch.consumer.org.hk/opw/opendata/pricewatch.csv",
-    ]
-    for u in fallback_urls:
-        if u not in ordered:
-            ordered.append(u)
-
-    return ordered
+    return discovered
 
 
 def fetch_consumer_council_data() -> list[dict]:
     urls = discover_cc_csv_urls()
-    print(f"共取得 {len(urls)} 個候選數據連結（繁體中文版已優先排序）")
-
     for url in urls:
-        # 跳過純英文檔與簡體檔，確保抓到繁體中文商品名稱
-        lower_u = url.lower()
-        if lower_u.endswith("_en.csv") or lower_u.endswith("_sc.csv"):
-            continue
-
         try:
-            print(f"正在嘗試讀取消委會數據源: {url}")
+            print(f"正在讀取消委會繁體中文數據源: {url}")
             resp = requests.get(url, headers=HEADERS, timeout=30)
-            print(f"HTTP 狀態碼: {resp.status_code}, 內容大小: {len(resp.content)} bytes")
             if resp.status_code == 200 and len(resp.content) > 500:
                 preview = resp.content[:200].decode("utf-8", errors="ignore").lower()
                 if "<html" in preview or "<!doctype" in preview:
@@ -117,7 +98,7 @@ def fetch_consumer_council_data() -> list[dict]:
                 reader = csv.DictReader(io.StringIO(content))
                 rows = list(reader)
                 if rows:
-                    print(f"成功獲取 {len(rows)} 筆消委會繁體中文價格紀錄！欄位: {list(rows[0].keys())}")
+                    print(f"成功獲取 {len(rows)} 筆消委會價格紀錄！表頭: {list(rows[0].keys())}")
                     return rows
         except Exception as e:
             print(f"讀取 {url} 失敗: {e}")
@@ -129,38 +110,37 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
     seen_supermarkets = set()
 
     for row in rows:
+        # 精準對應消委會 zh-Hant.csv 欄位：['貨品分類1', '貨品分類2', '貨品分類3', '貨品編號', '品牌', '貨品名稱', '超市代號', '價格', '優惠']
         item_code = (
-            row.get("Product Code")
+            row.get("貨品編號")
+            or row.get("Product Code")
             or row.get("商品編號")
-            or row.get("Item Code")
             or ""
         ).strip()
 
         brand = (
-            row.get("Brand")
-            or row.get("品牌")
+            row.get("品牌")
+            or row.get("Brand")
             or ""
         ).strip()
 
         name = (
-            row.get("Product Name")
+            row.get("貨品名稱")
+            or row.get("Product Name")
             or row.get("商品名稱")
-            or row.get("Item Name")
             or ""
         ).strip()
 
         supermarket = (
-            row.get("Supermarket Code")
-            or row.get("Supermarket")
+            row.get("超市代號")
+            or row.get("Supermarket Code")
             or row.get("超市")
-            or row.get("Store")
             or ""
         ).strip().lower()
 
         raw_price = (
-            row.get("Price")
-            or row.get("價格")
-            or row.get("售價")
+            row.get("價格")
+            or row.get("Price")
             or ""
         ).strip()
 
@@ -200,10 +180,9 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
         if existing is None or price_val < existing:
             catalog[group_key]["prices"][target_store] = price_val
 
-    print(f"CSV 內出現的超市代碼: {sorted(list(seen_supermarkets))}")
-    sample_items = list(catalog.values())[:3]
-    for s in sample_items:
-        print(f"樣本商品: {s['title']} -> {s['prices']}")
+    print(f"CSV 內出現的超市代號: {sorted(list(seen_supermarkets))}")
+    for s in list(catalog.values())[:5]:
+        print(f"樣本成功解析: {s['title']} -> {s['prices']}")
 
     return list(catalog.values())
 
@@ -235,7 +214,7 @@ def match_product_to_cc(product: dict, cc_catalog: list[dict]) -> dict | None:
         if unit_tokens and all(u in c_norm for u in unit_tokens):
             score += 0.25
 
-        if score > best_score and score >= 0.55:
+        if score > best_score and score >= 0.50:
             best_score = score
             best_match = entry["prices"]
 
@@ -265,6 +244,7 @@ def run_daily_sync():
 
         if matched_cc_prices:
             cc_matched_count += 1
+            print(f"[匹配] {prod['name']} -> {matched_cc_prices}")
             for store_key in ["wellcome", "parknshop", "marketplace", "aeon"]:
                 if store_key in matched_cc_prices:
                     new_prices[store_key] = matched_cc_prices[store_key]
