@@ -292,11 +292,30 @@ def match_product_to_cc(product: dict, cc_catalog: list[dict]) -> dict | None:
     return best_match
 
 
+def fetch_all_db_products() -> list[dict]:
+    all_rows = []
+    page_size = 1000
+    start = 0
+    while True:
+        res = (
+            supabase.table("products")
+            .select("*")
+            .order("id")
+            .range(start, start + page_size - 1)
+            .execute()
+        )
+        batch = res.data or []
+        all_rows.extend(batch)
+        if len(batch) < page_size:
+            break
+        start += page_size
+    return all_rows
+
+
 def run_daily_sync():
     print(f"=== 開始執行 FYWdeliver 每日超市格價同步 ({datetime.now(timezone.utc).isoformat()}) ===")
 
-    res = supabase.table("products").select("*").order("id").execute()
-    db_products = res.data or []
+    db_products = fetch_all_db_products()
     print(f"從 Supabase 讀取到 {len(db_products)} 件現有商品")
 
     raw_rows = fetch_consumer_council_data()
@@ -355,7 +374,7 @@ def run_daily_sync():
 
     if new_cc_items:
         for i in range(0, len(new_cc_items), 100):
-            supabase.table("products").insert(new_cc_items[i : i + 100]).execute()
+            supabase.table("products").upsert(new_cc_items[i : i + 100]).execute()
         print(f"自動擴充商品庫：成功從消委會新增 {len(new_cc_items)} 件全新跨店商品！")
 
     print(
