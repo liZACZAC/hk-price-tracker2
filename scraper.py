@@ -24,7 +24,7 @@ HEADERS = {
 STORE_MAPPING = {
     "wellcome": ["惠康", "wellcome"],
     "parknshop": ["百佳", "parknshop", "pns", "fusion", "taste"],
-    "marketplace": ["market place", "marketplace", "3hreesixty", "oliver"],
+    "marketplace": ["market place", "marketplace", "market_place", "3hreesixty", "oliver"],
     "aeon": ["aeon", "永旺", "jusco"],
 }
 
@@ -51,11 +51,10 @@ def extract_core_keywords(product_name: str, brand: str = "") -> list[str]:
 
 
 def discover_cc_csv_urls() -> list[str]:
-    """透過香港政府資料一線通 (data.gov.hk) API 動態獲取消委會網上價格一覽通最新 CSV 網址"""
+    """透過香港政府資料一線通 (data.gov.hk) API 動態獲取消委會網上價格一覽通最新繁體中文 CSV 網址"""
     discovered = []
     search_apis = [
         "https://data.gov.hk/tc-data/api/3/action/package_show?id=consumer-council-online-price-watch",
-        "https://data.gov.hk/en-data/api/3/action/package_show?id=consumer-council-online-price-watch",
         "https://data.gov.hk/tc-data/api/3/action/package_search?q=online-price-watch",
     ]
 
@@ -66,8 +65,6 @@ def discover_cc_csv_urls() -> list[str]:
                 continue
             payload = resp.json()
             result = payload.get("result", {})
-
-            # 兼容 package_show 與 package_search 結構
             packages = result.get("results", [result]) if isinstance(result, dict) else []
             for pkg in packages:
                 for res in pkg.get("resources", []):
@@ -81,39 +78,46 @@ def discover_cc_csv_urls() -> list[str]:
         except Exception as e:
             print(f"查詢 data.gov.hk API 失敗 ({api_url}): {e}")
 
-    # 補充消委會網站常見開放數據路徑作為備援
+    # 優先把繁體中文版 (_tc.csv) 排到最前面！
+    tc_urls = [u for u in discovered if "_tc" in u.lower() or "tc" in u.lower()]
+    other_urls = [u for u in discovered if u not in tc_urls]
+    ordered = tc_urls + other_urls
+
     fallback_urls = [
         "https://online-price-watch.consumer.org.hk/opw/opendata/pricewatch_tc.csv",
         "https://online-price-watch.consumer.org.hk/opw/opendata/pricewatch.csv",
     ]
     for u in fallback_urls:
-        if u not in discovered:
-            discovered.append(u)
+        if u not in ordered:
+            ordered.append(u)
 
-    return discovered
+    return ordered
 
 
 def fetch_consumer_council_data() -> list[dict]:
     urls = discover_cc_csv_urls()
-    print(f"共取得 {len(urls)} 個候選數據連結")
+    print(f"共取得 {len(urls)} 個候選數據連結（繁體中文版已優先排序）")
 
     for url in urls:
+        # 跳過純英文檔與簡體檔，確保抓到繁體中文商品名稱
+        lower_u = url.lower()
+        if lower_u.endswith("_en.csv") or lower_u.endswith("_sc.csv"):
+            continue
+
         try:
             print(f"正在嘗試讀取消委會數據源: {url}")
             resp = requests.get(url, headers=HEADERS, timeout=30)
             print(f"HTTP 狀態碼: {resp.status_code}, 內容大小: {len(resp.content)} bytes")
             if resp.status_code == 200 and len(resp.content) > 500:
-                # 確認不是 HTML 錯誤頁面
                 preview = resp.content[:200].decode("utf-8", errors="ignore").lower()
                 if "<html" in preview or "<!doctype" in preview:
-                    print("回傳內容為 HTML 網頁而非 CSV，跳過")
                     continue
 
                 content = resp.content.decode("utf-8-sig", errors="replace")
                 reader = csv.DictReader(io.StringIO(content))
                 rows = list(reader)
                 if rows:
-                    print(f"成功獲取 {len(rows)} 筆消委會價格紀錄！欄位: {list(rows[0].keys())}")
+                    print(f"成功獲取 {len(rows)} 筆消委會繁體中文價格紀錄！欄位: {list(rows[0].keys())}")
                     return rows
         except Exception as e:
             print(f"讀取 {url} 失敗: {e}")
@@ -122,46 +126,46 @@ def fetch_consumer_council_data() -> list[dict]:
 
 def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
     catalog = {}
+    seen_supermarkets = set()
 
     for row in rows:
         item_code = (
-            row.get("商品編號")
-            or row.get("Product Code")
+            row.get("Product Code")
+            or row.get("商品編號")
             or row.get("Item Code")
-            or row.get("code")
             or ""
         ).strip()
 
         brand = (
-            row.get("品牌")
-            or row.get("Brand")
-            or row.get("brand")
+            row.get("Brand")
+            or row.get("品牌")
             or ""
         ).strip()
 
         name = (
-            row.get("商品名稱")
-            or row.get("Product Name")
+            row.get("Product Name")
+            or row.get("商品名稱")
             or row.get("Item Name")
-            or row.get("name")
             or ""
         ).strip()
 
         supermarket = (
-            row.get("超市")
+            row.get("Supermarket Code")
             or row.get("Supermarket")
+            or row.get("超市")
             or row.get("Store")
-            or row.get("supermarket")
             or ""
         ).strip().lower()
 
         raw_price = (
-            row.get("價格")
-            or row.get("Price")
+            row.get("Price")
+            or row.get("價格")
             or row.get("售價")
-            or row.get("price")
             or ""
         ).strip()
+
+        if supermarket:
+            seen_supermarkets.add(supermarket)
 
         if not name or not supermarket or not raw_price:
             continue
@@ -196,26 +200,12 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
         if existing is None or price_val < existing:
             catalog[group_key]["prices"][target_store] = price_val
 
+    print(f"CSV 內出現的超市代碼: {sorted(list(seen_supermarkets))}")
+    sample_items = list(catalog.values())[:3]
+    for s in sample_items:
+        print(f"樣本商品: {s['title']} -> {s['prices']}")
+
     return list(catalog.values())
-
-
-def fetch_pns_live_price(keyword: str) -> float | None:
-    """百佳 PNS 公開搜尋 API 實時抓價備援（針對生鮮或消委會未涵蓋商品）"""
-    try:
-        url = "https://api.pns.hk/api/v2/pnshk/products/search"
-        params = {"query": keyword, "pageSize": 3, "lang": "zt", "curr": "HKD"}
-        resp = requests.get(url, params=params, headers=HEADERS, timeout=10)
-        if resp.status_code == 200:
-            data = resp.json()
-            products = data.get("products", [])
-            for p in products:
-                price_info = p.get("price", {})
-                val = price_info.get("value")
-                if val and float(val) > 0:
-                    return round(float(val), 1)
-    except Exception:
-        pass
-    return None
 
 
 def match_product_to_cc(product: dict, cc_catalog: list[dict]) -> dict | None:
@@ -245,7 +235,7 @@ def match_product_to_cc(product: dict, cc_catalog: list[dict]) -> dict | None:
         if unit_tokens and all(u in c_norm for u in unit_tokens):
             score += 0.25
 
-        if score > best_score and score >= 0.60:
+        if score > best_score and score >= 0.55:
             best_score = score
             best_match = entry["prices"]
 
@@ -265,7 +255,6 @@ def run_daily_sync():
 
     now_iso = datetime.now(timezone.utc).isoformat()
     cc_matched_count = 0
-    pns_matched_count = 0
     updated_records = []
 
     for prod in db_products:
@@ -279,13 +268,6 @@ def run_daily_sync():
             for store_key in ["wellcome", "parknshop", "marketplace", "aeon"]:
                 if store_key in matched_cc_prices:
                     new_prices[store_key] = matched_cc_prices[store_key]
-        else:
-            # 若消委會未涵蓋（例如新鮮豬扒、雞翼、蔬菜），嘗試向百佳 PNS API 抓取實時價格
-            pns_price = fetch_pns_live_price(prod["name"])
-            if pns_price:
-                pns_matched_count += 1
-                new_prices["parknshop"] = pns_price
-            time.sleep(0.15)
 
         updated_records.append({
             "id": prod["id"],
@@ -303,7 +285,7 @@ def run_daily_sync():
             supabase.table("products").upsert(batch).execute()
 
     print(
-        f"同步完成！消委會匹配：{cc_matched_count} 件，百佳 API 補充：{pns_matched_count} 件（共 {len(db_products)} 件），時間戳：{now_iso}"
+        f"同步完成！成功匹配消委會真實格價：{cc_matched_count} / {len(db_products)} 件商品，時間戳已更新為 {now_iso}"
     )
 
 
