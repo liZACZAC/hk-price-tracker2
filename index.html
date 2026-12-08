@@ -128,12 +128,17 @@
             <div class="p-5 sm:p-6 space-y-4">
                 <div class="space-y-2.5">
                     <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="text" id="dish-name-input" placeholder="輸入想煮的菜式，例如：薯仔炆雞翼、番茄炒蛋、洋蔥豬扒、麻婆豆腐、沙爹肥牛粉絲煲..." 
+                        <input type="text" id="dish-name-input" placeholder="輸入菜式關鍵字，例如：雞翼、牛肉、豆腐、番茄、咖喱、煲..." 
+                            oninput="handleDishKeywordInput()"
                             onkeydown="if(event.key==='Enter') searchDish()"
                             class="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
-                        <button id="btn-ai-search" onclick="searchDish()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm whitespace-nowrap">
+                        <button id="btn-db-search" onclick="searchDish()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm whitespace-nowrap">
                             <i class="fa-solid fa-magnifying-glass"></i>
-                            <span>智能搜尋食材</span>
+                            <span>搜尋食譜庫</span>
+                        </button>
+                        <button id="btn-ai-generate" onclick="generateDishWithAI()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-900 font-black rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm whitespace-nowrap">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>AI 尋找菜單</span>
                         </button>
                     </div>
 
@@ -147,6 +152,20 @@
                         <button onclick="quickFillDish('咖喱牛腩')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium rounded-full transition">咖喱牛腩</button>
                         <button onclick="quickFillDish('沙爹肥牛粉絲煲')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium rounded-full transition">沙爹肥牛粉絲煲</button>
                     </div>
+                </div>
+
+                <!-- 數據庫相關菜式候選列表 -->
+                <div id="db-recipe-candidates-box" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">食譜庫搜尋結果</span>
+                            <span id="db-candidates-title" class="text-xs sm:text-sm font-bold text-slate-800"></span>
+                        </div>
+                        <button onclick="generateDishWithAI()" class="text-xs font-bold text-amber-800 bg-amber-200/80 hover:bg-amber-300 px-3 py-1.5 rounded-lg transition self-start sm:self-center">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>找不到想要的？改用 AI 尋找菜單
+                        </button>
+                    </div>
+                    <div id="db-recipe-candidates-list" class="flex flex-wrap gap-2"></div>
                 </div>
 
                 <div id="ai-loading-box" class="hidden py-6 text-center space-y-2">
@@ -677,44 +696,123 @@
             document.getElementById('stat-max-saving').innerText = `HK$ ${maxSaving.toFixed(1)}`;
         }
 
-        // ==================== 菜式搜尋（優先 Supabase 雲端食譜庫，冷門菜式自動走 AI 備援） ====================
+        // ==================== 菜式關鍵字搜尋數據庫 + 手動觸發 AI 尋找菜單 ====================
+        let currentCandidateRecipes = [];
+        let dishInputDebounce = null;
+
         function quickFillDish(dishName) {
             document.getElementById('dish-name-input').value = dishName;
-            searchDish();
+            searchDish(true);
         }
 
-        function findRecipeInDB(query) {
+        function handleDishKeywordInput() {
+            clearTimeout(dishInputDebounce);
+            dishInputDebounce = setTimeout(() => {
+                const q = document.getElementById('dish-name-input').value.trim();
+                if (q.length >= 1) {
+                    searchDish(false);
+                } else {
+                    document.getElementById('db-recipe-candidates-box').classList.add('hidden');
+                }
+            }, 180);
+        }
+
+        function findMatchingRecipesInDB(query) {
             const q = query.toLowerCase().trim();
-            let exact = recipesDB.find(r =>
-                r.dish.toLowerCase() === q ||
-                (Array.isArray(r.aliases) && r.aliases.some(a => a.toLowerCase() === q))
-            );
-            if (exact) return exact;
+            if (!q) return [];
 
-            return recipesDB.find(r =>
-                r.dish.toLowerCase().includes(q) ||
-                q.includes(r.dish.toLowerCase()) ||
-                (Array.isArray(r.aliases) && r.aliases.some(a => a.toLowerCase().includes(q)))
-            ) || null;
+            // 支援多關鍵字空格拆分搜尋（例如「雞翼 薯仔」）
+            const tokens = q.split(/\s+/).filter(Boolean);
+
+            const scored = recipesDB.map(r => {
+                const dishLower = (r.dish || '').toLowerCase();
+                const aliasesLower = Array.isArray(r.aliases) ? r.aliases.map(a => a.toLowerCase()) : [];
+                const itemsText = Array.isArray(r.items) ? r.items.map(i => i.ingredient.toLowerCase()).join(' ') : '';
+
+                let score = 0;
+                if (dishLower === q || aliasesLower.includes(q)) score += 100;
+                else if (dishLower.includes(q) || aliasesLower.some(a => a.includes(q))) score += 50;
+                else if (tokens.every(t => dishLower.includes(t) || aliasesLower.some(a => a.includes(t)))) score += 40;
+                else if (tokens.some(t => dishLower.includes(t) || aliasesLower.some(a => a.includes(t)))) score += 20;
+                else if (tokens.every(t => itemsText.includes(t))) score += 10;
+
+                return { recipe: r, score };
+            }).filter(entry => entry.score > 0);
+
+            scored.sort((a, b) => b.score - a.score);
+            return scored.map(s => s.recipe);
         }
 
-        async function searchDish() {
+        function searchDish(autoSelectExact = false) {
             const dishName = document.getElementById('dish-name-input').value.trim();
             if (!dishName) {
-                alert('請輸入想煮的菜式名稱！');
+                alert('請輸入想煮的菜式關鍵字！');
                 return;
             }
 
-            const dbRecipe = findRecipeInDB(dishName);
-            if (dbRecipe) {
-                document.getElementById('ai-loading-box').classList.add('hidden');
-                renderRecipeResults(dbRecipe, 'Supabase 雲端食譜庫匹配');
+            const matches = findMatchingRecipesInDB(dishName);
+            currentCandidateRecipes = matches;
+
+            const candidatesBox = document.getElementById('db-recipe-candidates-box');
+            const candidatesTitle = document.getElementById('db-candidates-title');
+            const candidatesList = document.getElementById('db-recipe-candidates-list');
+
+            candidatesBox.classList.remove('hidden');
+
+            if (matches.length > 0) {
+                candidatesTitle.innerText = `在食譜庫找到 ${matches.length} 道與「${dishName}」相關的菜式，請點選查看材料清單：`;
+                candidatesList.innerHTML = matches.slice(0, 24).map((r, idx) => `
+                    <button onclick="selectCandidateRecipe(${idx})" 
+                        class="candidate-recipe-btn px-3.5 py-2 bg-white hover:bg-indigo-600 hover:text-white text-slate-800 border border-indigo-200 rounded-xl text-xs font-bold shadow-xs transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-utensils text-indigo-500"></i>
+                        <span>${r.dish}</span>
+                    </button>
+                `).join('');
+
+                // 若為點擊示範快捷鍵，直接展開該菜式材料清單
+                if (autoSelectExact) {
+                    selectCandidateRecipe(0);
+                }
+            } else {
+                candidatesTitle.innerText = `食譜庫暫未找到與「${dishName}」相關的菜式`;
+                candidatesList.innerHTML = `
+                    <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3 rounded-xl border border-amber-200">
+                        <span class="text-xs text-slate-600">資料庫未收錄此菜式，你可以直接點擊右側按鈕由 AI 幫你即時生成食譜與配料！</span>
+                        <button onclick="generateDishWithAI()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-black rounded-lg text-xs transition shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>立即用 AI 尋找「${dishName}」菜單
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function selectCandidateRecipe(idx) {
+            const chosen = currentCandidateRecipes[idx];
+            if (!chosen) return;
+
+            document.querySelectorAll('.candidate-recipe-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'candidate-recipe-btn px-3.5 py-2 bg-indigo-600 text-white border border-indigo-600 rounded-xl text-xs font-bold shadow-sm transition flex items-center space-x-1.5';
+                } else {
+                    btn.className = 'candidate-recipe-btn px-3.5 py-2 bg-white hover:bg-indigo-600 hover:text-white text-slate-800 border border-indigo-200 rounded-xl text-xs font-bold shadow-xs transition flex items-center space-x-1.5';
+                }
+            });
+
+            document.getElementById('ai-loading-box').classList.add('hidden');
+            renderRecipeResults(chosen, 'Supabase 雲端食譜庫匹配');
+        }
+
+        async function generateDishWithAI() {
+            const dishName = document.getElementById('dish-name-input').value.trim();
+            if (!dishName) {
+                alert('請先在輸入框填寫想煮的菜式名稱！');
                 return;
             }
 
             const apiKey = localStorage.getItem('hk_price_openrouter_key');
             if (!apiKey) {
-                alert(`資料庫暫未收錄「${dishName}」，如需測試冷門菜式即時 AI 生成，請先點擊右上角設定 OpenRouter API Key，或試用上方精選家常菜快捷鍵！`);
+                alert(`請先點擊右上角「雲端雙庫就緒」按鈕設定 OpenRouter API Key，即可使用 AI 尋找「${dishName}」的菜單與材料！`);
+                toggleApiKeyModal();
                 return;
             }
 
@@ -746,10 +844,10 @@
                 const aiRecipe = JSON.parse(jsonMatch[0]);
 
                 loadingBox.classList.add('hidden');
-                renderRecipeResults(aiRecipe, 'AI 實時生成食譜');
+                renderRecipeResults(aiRecipe, 'AI 實時生成菜單');
             } catch (err) {
                 loadingBox.classList.add('hidden');
-                alert('AI 通道目前繁忙，建議優先使用精選家常菜進行示範！');
+                alert('AI 通道目前繁忙，請稍後再試！');
             }
         }
 
@@ -807,8 +905,8 @@
                 }
 
                 return `
-                    <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/70 cursor-pointer transition">
-                        <input type="checkbox" ${isChecked ? 'checked' : ''} data-ing-idx="${idx}" data-is-main="${!isSeasoning}" class="ai-ing-checkbox mt-1 w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
+                    <div class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/70 transition">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} data-ing-idx="${idx}" data-is-main="${!isSeasoning}" class="ai-ing-checkbox mt-1 w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 cursor-pointer">
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center space-x-2">
@@ -818,8 +916,17 @@
                                 <span class="text-xs text-slate-500 font-medium">${entry.amount || ''}</span>
                             </div>
                             ${selectorHtml}
+                            ${entry.matchedProducts.length > 0 ? `
+                            <div class="mt-2 flex items-center justify-end space-x-2">
+                                <span class="text-[11px] text-slate-500">購買數量：</span>
+                                <div class="inline-flex items-center border border-slate-300 rounded-lg bg-white overflow-hidden">
+                                    <button type="button" onclick="adjustIngQty(${idx}, -1)" class="px-2 py-0.5 text-slate-600 hover:bg-slate-100 font-bold text-xs">-</button>
+                                    <span id="ing-qty-${idx}" class="px-2.5 py-0.5 text-xs font-black text-slate-800">1</span>
+                                    <button type="button" onclick="adjustIngQty(${idx}, 1)" class="px-2 py-0.5 text-slate-600 hover:bg-slate-100 font-bold text-xs">+</button>
+                                </div>
+                            </div>` : ''}
                         </div>
-                    </label>
+                    </div>
                 `;
             }).join('');
 
@@ -840,6 +947,13 @@
             });
         }
 
+        function adjustIngQty(ingIdx, delta) {
+            const el = document.getElementById(`ing-qty-${ingIdx}`);
+            if (!el) return;
+            const next = Math.max(1, Math.min(99, (parseInt(el.innerText) || 1) + delta));
+            el.innerText = next;
+        }
+
         function addSelectedIngredientsToCart() {
             const checkboxes = document.querySelectorAll('.ai-ing-checkbox:checked');
             if (checkboxes.length === 0) {
@@ -850,8 +964,10 @@
             checkboxes.forEach(cb => {
                 const idx = parseInt(cb.dataset.ingIdx);
                 const entry = currentMatchedIngredients[idx];
+                const qtyEl = document.getElementById(`ing-qty-${idx}`);
+                const qty = qtyEl ? (parseInt(qtyEl.innerText) || 1) : 1;
                 if (entry.selectedProductId) {
-                    addToCart(entry.selectedProductId, false);
+                    addToCart(entry.selectedProductId, false, qty);
                 }
             });
 
@@ -987,10 +1103,17 @@
                                 <h3 class="font-bold text-slate-800 line-clamp-2 leading-snug mb-3" title="${p.name}">${p.name}</h3>
                                 <div class="space-y-1">${priceRows}</div>
                             </div>
-                            <button onclick="addToCart(${p.id}, true)" class="w-full py-2.5 bg-slate-800 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl transition flex items-center justify-center space-x-1.5">
-                                <i class="fa-solid fa-cart-plus"></i>
-                                <span>加入購物車（預設最平店）</span>
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50 overflow-hidden shrink-0">
+                                    <button type="button" onclick="adjustCardQty(${p.id}, -1)" class="px-2.5 py-2 text-slate-600 hover:bg-slate-200 font-bold text-sm">-</button>
+                                    <span id="card-qty-${p.id}" class="px-2.5 py-2 text-xs font-black text-slate-800 min-w-[28px] text-center">1</span>
+                                    <button type="button" onclick="adjustCardQty(${p.id}, 1)" class="px-2.5 py-2 text-slate-600 hover:bg-slate-200 font-bold text-sm">+</button>
+                                </div>
+                                <button onclick="addCardProductToCart(${p.id})" class="flex-1 py-2.5 bg-slate-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl transition flex items-center justify-center space-x-1.5">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span>加入購物車</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1018,7 +1141,14 @@
                         <td class="py-3 px-4 text-center">${formatCell('aeon')}</td>
                         <td class="py-3 px-4 text-center font-bold text-amber-600">${diff > 0 ? `$${diff.toFixed(1)}` : '-'}</td>
                         <td class="py-3 px-4 text-right">
-                            <button onclick="addToCart(${p.id}, true)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">+ 加入</button>
+                            <div class="inline-flex items-center space-x-1.5">
+                                <div class="inline-flex items-center border border-slate-200 rounded-lg bg-slate-50 overflow-hidden">
+                                    <button type="button" onclick="adjustTableQty(${p.id}, -1)" class="px-2 py-1 text-slate-600 hover:bg-slate-200 font-bold text-xs">-</button>
+                                    <span id="table-qty-${p.id}" class="px-2 py-1 text-xs font-black text-slate-800">1</span>
+                                    <button type="button" onclick="adjustTableQty(${p.id}, 1)" class="px-2 py-1 text-slate-600 hover:bg-slate-200 font-bold text-xs">+</button>
+                                </div>
+                                <button onclick="addTableProductToCart(${p.id})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">+ 加入</button>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -1031,17 +1161,67 @@
             return bestStores.length > 0 ? bestStores[0] : 'wellcome';
         }
 
-        function addToCart(productId, shouldUpdateUI = true) {
+        function adjustCardQty(productId, delta) {
+            const el = document.getElementById(`card-qty-${productId}`);
+            if (!el) return;
+            const next = Math.max(1, Math.min(99, (parseInt(el.innerText) || 1) + delta));
+            el.innerText = next;
+        }
+
+        function addCardProductToCart(productId) {
+            const el = document.getElementById(`card-qty-${productId}`);
+            const qty = el ? (parseInt(el.innerText) || 1) : 1;
+            addToCart(productId, true, qty);
+            if (el) el.innerText = '1';
+        }
+
+        function adjustTableQty(productId, delta) {
+            const el = document.getElementById(`table-qty-${productId}`);
+            if (!el) return;
+            const next = Math.max(1, Math.min(99, (parseInt(el.innerText) || 1) + delta));
+            el.innerText = next;
+        }
+
+        function addTableProductToCart(productId) {
+            const el = document.getElementById(`table-qty-${productId}`);
+            const qty = el ? (parseInt(el.innerText) || 1) : 1;
+            addToCart(productId, true, qty);
+            if (el) el.innerText = '1';
+        }
+
+        function addToCart(productId, shouldUpdateUI = true, quantity = 1) {
             const item = products.find(p => Number(p.id) === Number(productId));
             if (!item) return;
 
-            cart.push({
-                uid: Date.now() + Math.random(),
-                product: item,
-                chosenStore: getCheapestStoreKey(item.prices)
-            });
+            const addQty = Math.max(1, parseInt(quantity) || 1);
+            const bestStore = getCheapestStoreKey(item.prices);
+
+            // 若購物車已有相同商品且選擇相同超市，直接累加數量
+            const existing = cart.find(c => Number(c.product.id) === Number(productId) && c.chosenStore === bestStore);
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + addQty;
+            } else {
+                cart.push({
+                    uid: Date.now() + Math.random(),
+                    product: item,
+                    chosenStore: bestStore,
+                    quantity: addQty
+                });
+            }
 
             if (shouldUpdateUI) updateCartUI();
+        }
+
+        function updateCartItemQty(index, delta) {
+            if (!cart[index]) return;
+            const currentQty = cart[index].quantity || 1;
+            const nextQty = currentQty + delta;
+            if (nextQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = Math.min(99, nextQty);
+            }
+            updateCartUI();
         }
 
         function changeCartItemStore(index, newStoreKey) {
@@ -1078,8 +1258,9 @@
         }
 
         function updateCartUI() {
-            document.getElementById('cart-count').innerText = cart.length;
-            document.getElementById('modal-cart-count').innerText = cart.length;
+            const totalUnits = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            document.getElementById('cart-count').innerText = totalUnits;
+            document.getElementById('modal-cart-count').innerText = totalUnits;
 
             const listEl = document.getElementById('cart-items-list');
             const checkoutBox = document.getElementById('cart-checkout-box');
@@ -1094,7 +1275,12 @@
 
             listEl.innerHTML = cart.map((entry, idx) => {
                 const p = entry.product;
+                const qty = entry.quantity || 1;
                 const cheapestStore = getCheapestStoreKey(p.prices);
+                const unitPrice = (p.prices && p.prices[entry.chosenStore] !== null && p.prices[entry.chosenStore] !== undefined)
+                    ? Number(p.prices[entry.chosenStore])
+                    : analyzeProductPrices(p.prices).minPrice;
+                const lineSubtotal = +(unitPrice * qty).toFixed(1);
 
                 const storeButtonsHtml = Object.entries(STORE_NAMES).map(([sKey, sLabel]) => {
                     const price = p.prices ? p.prices[sKey] : null;
@@ -1113,12 +1299,20 @@
                 }).join('');
 
                 return `
-                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-xs">
-                        <div class="flex justify-between items-center">
-                            <span class="font-bold text-slate-800 text-sm truncate pr-3">${p.name}</span>
-                            <button onclick="removeFromCart(${idx})" class="text-slate-400 hover:text-red-500 text-xs">
-                                <i class="fa-solid fa-trash-can"></i> 移除
-                            </button>
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5 shadow-xs">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <span class="font-bold text-slate-800 text-sm truncate pr-2 flex-1">${p.name}</span>
+                            <div class="flex items-center space-x-3 shrink-0">
+                                <div class="inline-flex items-center border border-slate-300 rounded-lg bg-slate-50 overflow-hidden">
+                                    <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-slate-700 hover:bg-slate-200 font-bold text-xs">-</button>
+                                    <span class="px-2.5 py-1 text-xs font-black text-slate-900 bg-white">${qty}</span>
+                                    <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-slate-700 hover:bg-slate-200 font-bold text-xs">+</button>
+                                </div>
+                                <span class="text-xs font-black text-emerald-700 min-w-[68px] text-right">HK$${lineSubtotal.toFixed(1)}</span>
+                                <button onclick="removeFromCart(${idx})" class="text-slate-400 hover:text-red-500 text-xs" title="移除商品">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span class="text-[11px] text-slate-400 mr-1">購買平台：</span>
@@ -1135,15 +1329,16 @@
 
             cart.forEach(entry => {
                 const p = entry.product;
+                const qty = entry.quantity || 1;
                 const { maxPrice, minPrice } = analyzeProductPrices(p.prices);
                 const chosenPrice = (p.prices && p.prices[entry.chosenStore] !== null && p.prices[entry.chosenStore] !== undefined)
                     ? Number(p.prices[entry.chosenStore])
                     : minPrice;
 
-                storeSubtotals[entry.chosenStore] += chosenPrice;
-                storeItemCounts[entry.chosenStore] += 1;
-                finalTotal += chosenPrice;
-                maxPossibleTotal += (maxPrice || chosenPrice);
+                storeSubtotals[entry.chosenStore] += chosenPrice * qty;
+                storeItemCounts[entry.chosenStore] += qty;
+                finalTotal += chosenPrice * qty;
+                maxPossibleTotal += (maxPrice || chosenPrice) * qty;
             });
 
             const totalSaved = +(maxPossibleTotal - finalTotal).toFixed(1);
@@ -1174,9 +1369,14 @@
             document.getElementById('generated-order-id').innerText = `#FYW-${datePart}-${randNum}`;
 
             const grouped = { wellcome: [], parknshop: [], marketplace: [], aeon: [] };
+            const groupedUnitCounts = { wellcome: 0, parknshop: 0, marketplace: 0, aeon: 0 };
+
             cart.forEach(entry => {
+                const qty = entry.quantity || 1;
                 const price = (entry.product.prices && entry.product.prices[entry.chosenStore]) ? Number(entry.product.prices[entry.chosenStore]) : 0;
-                grouped[entry.chosenStore].push(`${entry.product.name} ($${price.toFixed(1)})`);
+                const sub = +(price * qty).toFixed(1);
+                grouped[entry.chosenStore].push(`${entry.product.name} ×${qty} ($${sub.toFixed(1)})`);
+                groupedUnitCounts[entry.chosenStore] += qty;
             });
 
             const dispatchHtml = Object.entries(grouped)
@@ -1184,7 +1384,7 @@
                 .map(([sKey, items]) => `
                     <div class="pb-2 border-b border-slate-200 last:border-b-0 last:pb-0">
                         <div class="font-bold text-emerald-700 flex justify-between">
-                            <span><i class="fa-solid fa-store mr-1"></i>前往【${STORE_NAMES[sKey]}】取貨（${items.length}件）</span>
+                            <span><i class="fa-solid fa-store mr-1"></i>前往【${STORE_NAMES[sKey]}】取貨（共 ${groupedUnitCounts[sKey]} 件）</span>
                             <span class="text-slate-400">取貨碼: ${Math.floor(1000 + Math.random() * 9000)}</span>
                         </div>
                         <p class="text-slate-600 mt-0.5">${items.join('、')}</p>
