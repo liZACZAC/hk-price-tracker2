@@ -559,19 +559,31 @@
             { kw: ['銀芽'], q: 'fresh mung bean sprouts', icon: 'fa-seedling', bg: 'from-lime-400 to-emerald-600' }
         ];
 
+        // 無品牌散裝基礎食材/調味品的安全實物圖對照（防止「急凍巴西無骨豬扒」抓到寵物凍乾、「精製餐桌幼鹽」抓不到圖）
+        const GENERIC_STAPLE_IMAGE_MAP = [
+            { kw: ['幼鹽', '餐桌鹽', '海鹽', '粗鹽'], q: 'table salt shaker pack', icon: 'fa-jar', bg: 'from-slate-400 to-slate-600' },
+            { kw: ['砂糖', '白糖', '冰糖', '片糖', '黃糖'], q: 'white granulated sugar pack', icon: 'fa-jar', bg: 'from-slate-400 to-slate-600' },
+            { kw: ['粟粉', '生粉', '麵粉'], q: 'cornstarch flour pack', icon: 'fa-jar', bg: 'from-amber-500 to-yellow-600' },
+            { kw: ['雞蛋', '鮮蛋', '白蛋', '啡蛋'], q: 'fresh brown chicken eggs tray', icon: 'fa-egg', bg: 'from-amber-400 to-yellow-600' },
+            { kw: ['鹹蛋', '皮蛋'], q: 'salted duck eggs century eggs', icon: 'fa-egg', bg: 'from-amber-500 to-stone-700' },
+            { kw: ['豆腐', '硬豆腐', '滑豆腐', '布包豆腐'], q: 'fresh white tofu block', icon: 'fa-cube', bg: 'from-stone-400 to-amber-600' }
+        ];
+
+        const GENERIC_BRANDS = new Set(['精選', '精選生鮮', '精選急凍', '精選糧油', '精選日用', '本地', '新鮮', '']);
+
         function buildCleanProductQuery(product) {
             const name = (product.name || '').trim();
             const brand = (product.brand || '').trim();
-            // 移除規格數字（如 330毫升 x 6、946毫升、800克），保留核心商品名稱提高命中真實包裝率
+            // 移除規格數字（如 330毫升 x 6、946毫升、500g、約500g），保留核心商品名稱
             let coreName = name
                 .replace(/[-–—]\s*(罐裝|樽裝|支裝|盒裝|袋裝|包|瓶裝)/g, ' ')
-                .replace(/\d+(?:\.\d+)?\s*(?:毫升|公升|克|公斤|安士|片|包|罐|支|隻|裝|粒|個|ml|l|g|kg|oz)/gi, ' ')
+                .replace(/約?\s*\d+(?:\.\d+)?\s*(?:毫升|公升|克|公斤|安士|片|包|罐|支|隻|裝|粒|個|件|ml|l|g|kg|oz)\b/gi, ' ')
                 .replace(/[xX×]\s*\d+/g, ' ')
                 .replace(/[()（）]/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
 
-            if (brand && brand !== '精選' && brand !== '本地' && brand !== '新鮮' && !coreName.startsWith(brand)) {
+            if (!GENERIC_BRANDS.has(brand) && !coreName.startsWith(brand)) {
                 return `${brand} ${coreName} 香港`;
             }
             return `${coreName} 香港`;
@@ -579,21 +591,35 @@
 
         function getSmartProductMedia(product) {
             const name = product.name || '';
+            const brand = (product.brand || '').trim();
+            const isGenericBrand = GENERIC_BRANDS.has(brand);
             const catStyle = CATEGORY_STYLE_MAP[product.category] || { icon: 'fa-basket-shopping', bg: 'from-emerald-500 to-teal-700' };
 
-            // 1. 如果是生鮮蔬果肉類，優先匹配生鮮圖
-            if (product.category === 'fresh') {
-                const freshMatch = FRESH_RAW_IMAGE_MAP.find(entry => entry.kw.some(k => name.includes(k)));
-                if (freshMatch) {
+            // 1. 無品牌的生鮮蔬果、鮮肉海鮮及急凍散裝肉類（如「急凍巴西無骨豬扒」）：使用精準食材圖，絕不抓到寵物糧
+            if (product.category === 'fresh' || (product.category === 'frozen' && isGenericBrand)) {
+                const rawMatch = FRESH_RAW_IMAGE_MAP.find(entry => entry.kw.some(k => name.includes(k)));
+                if (rawMatch) {
                     return {
-                        url: `https://tse2.mm.bing.net/th?q=${encodeURIComponent(freshMatch.q)}&w=400&h=300&c=7&rs=1&p=0`,
-                        icon: freshMatch.icon,
-                        bg: freshMatch.bg
+                        url: `https://tse2.mm.bing.net/th?q=${encodeURIComponent(rawMatch.q)}&w=400&h=300&c=7&rs=1&p=0`,
+                        icon: rawMatch.icon,
+                        bg: rawMatch.bg
                     };
                 }
             }
 
-            // 2. 其他具體品牌包裝商品：直接用「品牌 + 核心品名 + 香港」查詢，讓每件商品各自顯示真實香港包裝圖
+            // 2. 無品牌基礎調味/豆蛋類（如「精製餐桌幼鹽 500g」）：確保 100% 有清晰實物圖
+            if (isGenericBrand) {
+                const stapleMatch = GENERIC_STAPLE_IMAGE_MAP.find(entry => entry.kw.some(k => name.includes(k)));
+                if (stapleMatch) {
+                    return {
+                        url: `https://tse2.mm.bing.net/th?q=${encodeURIComponent(stapleMatch.q)}&w=400&h=300&c=7&rs=1&p=0`,
+                        icon: stapleMatch.icon,
+                        bg: stapleMatch.bg
+                    };
+                }
+            }
+
+            // 3. 有具體品牌的包裝商品（如「好味點心 青島蒸餃」、「藍妹啤酒」）：直接以「品牌 + 核心品名 + 香港」查詢真實包裝
             const searchQuery = buildCleanProductQuery(product);
             const encodedQ = encodeURIComponent(searchQuery);
 
@@ -774,11 +800,11 @@
             recipesDB = fetchedRecipes;
             products = fetchedProducts.map(p => {
                 const n = (p.name || '');
+                if (/(蒸餃|鍋貼|水餃|餃子|雲吞|燒賣|蝦餃|點心|雪糕|雪條|甜筒)/.test(n)) {
+                    return { ...p, category: 'frozen' };
+                }
                 if (/(牛奶|鮮奶|豆奶|飲品|飲料)/.test(n) && !/(啤酒|紅酒|白酒)/.test(n)) {
                     return { ...p, category: 'drinks' };
-                }
-                if (/(雪糕|雪條|甜筒)/.test(n)) {
-                    return { ...p, category: 'frozen' };
                 }
                 return p;
             });
