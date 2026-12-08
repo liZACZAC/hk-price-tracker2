@@ -2,8 +2,9 @@ import os
 import re
 import io
 import csv
-import time
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from datetime import datetime, timezone
 from supabase import create_client, Client
 
@@ -28,6 +29,37 @@ STORE_MAPPING = {
     "aeon": ["aeon", "永旺", "jusco"],
 }
 
+CATEGORY_LABELS = {
+    "frozen": "精選急凍",
+    "alcohol": "精選酒類",
+    "drinks": "精選飲品",
+    "snacks": "精選零食",
+    "daily": "家居日用",
+    "personal": "個人護理",
+    "fresh": "新鮮食材",
+    "food": "糧油雜貨",
+}
+
+
+def create_retry_session(retries: int = 3, backoff_factor: float = 1.0) -> requests.Session:
+    """建立具備自動重試機制的 HTTP Session"""
+    session = requests.Session()
+    retry = Retry(
+        total=retries,
+        read=retries,
+        connect=retries,
+        backoff_factor=backoff_factor,
+        status_forcelist=(429, 500, 502, 503, 504),
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    session.headers.update(HEADERS)
+    return session
+
+
+http_session = create_retry_session()
+
 
 def normalize_text(text: str) -> str:
     if not text:
@@ -43,18 +75,20 @@ def extract_core_keywords(product_name: str, brand: str = "") -> list[str]:
     if brand and brand.strip() and brand.strip() not in ["精選", "本地", "新鮮"]:
         keywords.append(brand.strip().lower())
 
-    tokens = re.findall(r"[\u4e00-\u9fff]{2,}|[a-zA-Z]{2,}|\d+(?:g|ml|l|kg|片|包|罐|支|隻|裝|粒)", clean_name.lower())
+    tokens = re.findall(
+        r"[\u4e00-\u9fff]{2,}|[a-zA-Z]{2,}|\d+(?:\.\d+)?(?:g|ml|l|kg|片|包|罐|支|隻|裝|粒)",
+        clean_name.lower(),
+    )
     for t in tokens:
         if t not in keywords:
             keywords.append(t)
     return keywords
 
 
-
 def infer_category(cat1: str, cat2: str, name: str) -> str:
     text = f"{cat1} {cat2} {name}".lower()
 
-    # 1. 急凍及冷藏食品（最優先攔截蒸餃、鍋貼、水餃、點心、雪糕，避免「青島蒸餃」誤入青島啤酒）
+    # 1. 急凍及冷藏食品
     if any(k in text for k in [
         "急凍", "冷凍", "冷藏", "雪藏", "水餃", "蒸餃", "鍋貼", "煎餃", "餃子", "雲吞", "燒賣", "蝦餃",
         "叉燒包", "小籠包", "點心", "湯圓", "魚蛋", "牛丸", "貢丸", "芝士腸", "香腸",
@@ -62,14 +96,14 @@ def infer_category(cat1: str, cat2: str, name: str) -> str:
     ]):
         return "frozen"
 
-    # 2. 酒類飲品（使用完整酒名如「青島啤酒」，避免地名誤傷）
+    # 2. 酒類飲品
     if any(k in text for k in [
         "啤酒", "生啤", "黑啤", "紅酒", "白酒", "葡萄酒", "清酒", "梅酒", "燒酒",
         "威士忌", "白蘭地", "伏特加", "香檳", "氣泡酒", "嘉士伯", "藍妹", "喜力", "青島啤酒", "朝日啤酒", "麒麟啤酒"
     ]):
         return "alcohol"
 
-    # 3. 飲品及乳製品（優先於朱古力/果味零食，確保「朱古力牛奶飲品」歸入飲品）
+    # 3. 飲品及乳製品
     if any(k in text for k in [
         "飲品", "飲料", "礦泉水", "蒸餾水", "純淨水", "梳打水", "氣泡水", "檸檬茶", "綠茶", "烏龍茶",
         "紅茶", "奶茶", "解茶", "咖啡", "果汁", "橙汁", "蘋果汁", "汽水", "可樂", "雪碧", "芬達",
@@ -77,7 +111,7 @@ def infer_category(cat1: str, cat2: str, name: str) -> str:
     ]):
         return "drinks"
 
-    # 4. 零食餅乾及糖果（優先攔截「點心麵」、「脆麵」，避免誤入點心/生鮮）
+    # 4. 零食餅乾及糖果
     if any(k in text for k in [
         "點心麵", "童星", "薯片", "脆片", "蝦條", "蝦片", "粟一燒", "餅乾", "威化", "曲奇",
         "蛋卷", "蛋糕", "瑞士卷", "朱古力", "巧克力", "糖果", "軟糖", "香口膠", "果仁", "杏仁", "腰果", "開心果",
@@ -116,6 +150,7 @@ def infer_category(cat1: str, cat2: str, name: str) -> str:
     # 8. 糧油雜貨及麵食
     return "food"
 
+
 def discover_cc_csv_urls() -> list[str]:
     """優先鎖定消委會繁體中文開放數據 CSV"""
     discovered = [
@@ -128,7 +163,7 @@ def discover_cc_csv_urls() -> list[str]:
 
     for api_url in search_apis:
         try:
-            resp = requests.get(api_url, headers=HEADERS, timeout=20)
+            resp = http_session.get(api_url, timeout=20)
             if resp.status_code != 200:
                 continue
             payload = resp.json()
@@ -154,7 +189,7 @@ def fetch_consumer_council_data() -> list[dict]:
     for url in urls:
         try:
             print(f"正在讀取消委會繁體中文數據源: {url}")
-            resp = requests.get(url, headers=HEADERS, timeout=30)
+            resp = http_session.get(url, timeout=30)
             if resp.status_code == 200 and len(resp.content) > 500:
                 preview = resp.content[:200].decode("utf-8", errors="ignore").lower()
                 if "<html" in preview or "<!doctype" in preview:
@@ -176,39 +211,11 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
     seen_supermarkets = set()
 
     for row in rows:
-        # 精準對應消委會 zh-Hant.csv 欄位：['貨品分類1', '貨品分類2', '貨品分類3', '貨品編號', '品牌', '貨品名稱', '超市代號', '價格', '優惠']
-        item_code = (
-            row.get("貨品編號")
-            or row.get("Product Code")
-            or row.get("商品編號")
-            or ""
-        ).strip()
-
-        brand = (
-            row.get("品牌")
-            or row.get("Brand")
-            or ""
-        ).strip()
-
-        name = (
-            row.get("貨品名稱")
-            or row.get("Product Name")
-            or row.get("商品名稱")
-            or ""
-        ).strip()
-
-        supermarket = (
-            row.get("超市代號")
-            or row.get("Supermarket Code")
-            or row.get("超市")
-            or ""
-        ).strip().lower()
-
-        raw_price = (
-            row.get("價格")
-            or row.get("Price")
-            or ""
-        ).strip()
+        item_code = (row.get("貨品編號") or row.get("Product Code") or row.get("商品編號") or "").strip()
+        brand = (row.get("品牌") or row.get("Brand") or "").strip()
+        name = (row.get("貨品名稱") or row.get("Product Name") or row.get("商品名稱") or "").strip()
+        supermarket = (row.get("超市代號") or row.get("Supermarket Code") or row.get("超市") or "").strip().lower()
+        raw_price = (row.get("價格") or row.get("Price") or "").strip()
 
         if supermarket:
             seen_supermarkets.add(supermarket)
@@ -239,11 +246,14 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
         cat2 = (row.get("貨品分類2") or "").strip()
 
         if group_key not in catalog:
+            cat_key = infer_category(cat1, cat2, full_title)
             catalog[group_key] = {
                 "title": full_title,
                 "brand": brand or "精選",
-                "category": infer_category(cat1, cat2, full_title),
+                "category": cat_key,
+                "sub_category": cat2 or CATEGORY_LABELS.get(cat_key, "精選貨品"),
                 "norm_title": normalize_text(full_title),
+                "keywords": extract_core_keywords(full_title, brand),
                 "prices": {},
             }
 
@@ -267,25 +277,30 @@ def match_product_to_cc(product: dict, cc_catalog: list[dict]) -> dict | None:
     if not keywords:
         return None
 
+    p_units = {k for k in keywords if re.search(r"\d", k)}
     best_match = None
-    best_score = 0
+    best_score = 0.0
 
     for entry in cc_catalog:
-        if len(entry["prices"]) < 1:
+        if not entry["prices"]:
             continue
 
         c_norm = entry["norm_title"]
         if p_norm == c_norm:
             return entry["prices"]
 
+        # 若雙方都有容量/數量標示，但完全沒有重疊（例如 500g vs 1kg），直接跳過避免誤配
+        c_units = {k for k in entry["keywords"] if re.search(r"\d", k)}
+        if p_units and c_units and not (p_units & c_units):
+            continue
+
         hits = sum(1 for kw in keywords if kw in c_norm)
         score = hits / len(keywords)
 
-        unit_tokens = [k for k in keywords if re.search(r"\d", k)]
-        if unit_tokens and all(u in c_norm for u in unit_tokens):
+        if p_units and p_units.issubset(c_units):
             score += 0.25
 
-        if score > best_score and score >= 0.50:
+        if score > best_score and score >= 0.55:
             best_score = score
             best_match = entry["prices"]
 
@@ -313,16 +328,20 @@ def fetch_all_db_products() -> list[dict]:
 
 
 def run_daily_sync():
-    print(f"=== 開始執行 FYWdeliver 每日超市格價同步 ({datetime.now(timezone.utc).isoformat()}) ===")
+    now_iso = datetime.now(timezone.utc).isoformat()
+    print(f"=== 開始執行 FYWdeliver 每日超市格價同步 ({now_iso}) ===")
 
     db_products = fetch_all_db_products()
     print(f"從 Supabase 讀取到 {len(db_products)} 件現有商品")
 
     raw_rows = fetch_consumer_council_data()
+    if not raw_rows:
+        print("警告：本次未獲取到任何消委會數據，終止同步以避免空跑。")
+        return
+
     cc_catalog = parse_cc_rows_to_catalog(raw_rows)
     print(f"成功整理出 {len(cc_catalog)} 組消委會跨超市商品報價")
 
-    now_iso = datetime.now(timezone.utc).isoformat()
     cc_matched_count = 0
     updated_records = []
 
@@ -330,24 +349,27 @@ def run_daily_sync():
         old_prices = prod.get("prices") or {}
         new_prices = dict(old_prices)
 
-        matched_cc_prices = match_product_to_cc(prod, cc_catalog) if cc_catalog else None
+        matched_cc_prices = match_product_to_cc(prod, cc_catalog)
 
         if matched_cc_prices:
             cc_matched_count += 1
-            print(f"[匹配] {prod['name']} -> {matched_cc_prices}")
             for store_key in ["wellcome", "parknshop", "marketplace", "aeon"]:
                 if store_key in matched_cc_prices:
                     new_prices[store_key] = matched_cc_prices[store_key]
 
         refined_cat = infer_category("", "", f"{prod.get('brand', '')} {prod['name']}")
-        updated_records.append({
-            "id": prod["id"],
-            "name": prod["name"],
-            "brand": prod.get("brand"),
-            "category": refined_cat,
-            "prices": new_prices,
-            "updated_at": now_iso,
-        })
+
+        # 只有當價格或分類真正發生變動時才寫入資料庫，節省 Supabase I/O
+        if new_prices != old_prices or refined_cat != prod.get("category"):
+            print(f"[更新] {prod['name']}: {old_prices} -> {new_prices}")
+            updated_records.append({
+                "id": prod["id"],
+                "name": prod["name"],
+                "brand": prod.get("brand"),
+                "category": refined_cat,
+                "prices": new_prices,
+                "updated_at": now_iso,
+            })
 
     if updated_records:
         batch_size = 100
@@ -355,33 +377,31 @@ def run_daily_sync():
             batch = updated_records[i : i + batch_size]
             supabase.table("products").upsert(batch).execute()
 
-    # 自動把消委會「網上價格一覽通」中尚未收錄的新商品匯入 Supabase（每日自動擴充商品庫！）
+    # 自動把消委會中尚未收錄的新商品匯入 Supabase（不傳入 id，由資料庫 Identity 自動遞增）
     existing_norm_names = {normalize_text(p.get("name", "")) for p in db_products}
-    next_id = max([int(p["id"]) for p in db_products if p.get("id") is not None] or [0]) + 1
     new_cc_items = []
     for entry in cc_catalog:
         if len(entry["prices"]) >= 2 and entry["norm_title"] not in existing_norm_names:
             existing_norm_names.add(entry["norm_title"])
             new_cc_items.append({
-                "id": next_id,
                 "name": entry["title"],
-                "brand": entry.get("brand", "精選"),
-                "category": entry.get("category", "food"),
+                "brand": entry["brand"],
+                "category": entry["category"],
+                "sub_category": entry["sub_category"],
+                "image_url": None,
                 "prices": entry["prices"],
                 "updated_at": now_iso,
             })
-            next_id += 1
 
     if new_cc_items:
         for i in range(0, len(new_cc_items), 100):
-            supabase.table("products").upsert(new_cc_items[i : i + 100]).execute()
+            supabase.table("products").insert(new_cc_items[i : i + 100]).execute()
         print(f"自動擴充商品庫：成功從消委會新增 {len(new_cc_items)} 件全新跨店商品！")
 
     print(
-        f"同步完成！匹配現有商品：{cc_matched_count} 件，新增商品：{len(new_cc_items)} 件，時間戳已更新為 {now_iso}"
+        f"同步完成！總匹配：{cc_matched_count} 件，實際價格/分類異動寫入：{len(updated_records)} 件，新增商品：{len(new_cc_items)} 件"
     )
 
 
 if __name__ == "__main__":
     run_daily_sync()
-
