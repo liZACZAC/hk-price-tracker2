@@ -25,7 +25,7 @@ HEADERS = {
 STORE_MAPPING = {
     "wellcome": ["惠康", "wellcome"],
     "parknshop": ["百佳", "parknshop", "pns", "fusion", "taste"],
-    "marketplace": ["market place", "marketplace", "market_place", "3hreesixty", "oliver"],
+    "marketplace": ["market place", "marketplace", "market_place", "jasons", "3hreesixty", "oliver"],
     "aeon": ["aeon", "永旺", "jusco"],
 }
 
@@ -44,7 +44,6 @@ GENERIC_BRANDS = {"", "精選", "本地", "新鮮", "超市", "自家品牌", "�
 
 
 def create_retry_session(retries: int = 3, backoff_factor: float = 1.0) -> requests.Session:
-    """建立具備自動重試機制的 HTTP Session"""
     session = requests.Session()
     retry = Retry(
         total=retries,
@@ -88,14 +87,10 @@ def extract_core_keywords(product_name: str, brand: str = "") -> list[str]:
 
 
 def extract_unit_price(raw_price: str, promo_text: str = "") -> float | None:
-    """
-    解析價格並自動拆解多件優惠（例如 '$100 / 3包'、'$99/3件'、'買2送1'），
-    避免把多件組合總價誤當成單件價格。
-    """
+    """解析價格並自動拆解多件優惠（例如 '$100 / 3包'、'$99/3件'）"""
     clean_raw = raw_price.replace(",", "").strip()
     combined = f"{clean_raw} {promo_text.replace(',', '')}".strip()
 
-    # 1. 檢查「總價 / N件」格式（如 $100/3包、100元3件）
     bundle_match = re.search(
         r"\$?\s*(\d+(?:\.\d+)?)\s*(?:/|每|元)?\s*(\d+)\s*(?:件|包|罐|支|盒|排|袋|瓶|粒|個)",
         combined,
@@ -106,7 +101,6 @@ def extract_unit_price(raw_price: str, promo_text: str = "") -> float | None:
         if qty >= 2 and total_price > 0:
             return round(total_price / qty, 1)
 
-    # 2. 擷取基本單價
     base_match = re.search(r"\d+(?:\.\d+)?", clean_raw)
     if not base_match:
         return None
@@ -114,24 +108,21 @@ def extract_unit_price(raw_price: str, promo_text: str = "") -> float | None:
     if price_val <= 0:
         return None
 
-    # 3. 檢查「買X送Y」優惠（若價格欄顯示的是多件原價總和）
     bxgy_match = re.search(r"買\s*(\d+)\s*送\s*(\d+)", promo_text)
     if bxgy_match:
         buy_qty = int(bxgy_match.group(1))
         free_qty = int(bxgy_match.group(2))
         total_qty = buy_qty + free_qty
-        # 僅當標價明顯高於單件常理（大於 buy_qty 倍數感）才除，否則保留原單價
         if total_qty > 1 and "共" in promo_text:
             price_val = price_val / total_qty
 
     return round(price_val, 1)
 
 
-def sanitize_outlier_prices(prices: dict[str, float], max_ratio: float = 2.2) -> dict[str, float]:
+def sanitize_outlier_prices(prices: dict[str, float], max_ratio: float = 3.5) -> dict[str, float]:
     """
-    過濾跨店異常離群高價：
-    若某間超市價格高於其餘超市最低價的 max_ratio 倍（例如其他店賣 $33，某店卻出現 $100），
-    視為多件組合誤植或錯誤匹配，自動剔除該異常值。
+    過濾極端異常高價（例如多件裝誤植）：
+    放寬倍數至 3.5 倍且僅過濾高於 $45 的極端值，保留真實的超市破盤特價（如 $3 vs $7）。
     """
     if len(prices) < 2:
         return dict(prices)
@@ -143,10 +134,10 @@ def sanitize_outlier_prices(prices: dict[str, float], max_ratio: float = 2.2) ->
     min_price = min(valid_vals)
     cleaned = {}
     for store, val in prices.items():
-        if val <= min_price * max_ratio:
-            cleaned[store] = val
-        else:
+        if val > 45.0 and val > min_price * max_ratio:
             print(f"  [過濾異常高價] {store}: ${val} (遠高於最低價 ${min_price}，已自動剔除)")
+        else:
+            cleaned[store] = val
     return cleaned
 
 
@@ -209,7 +200,6 @@ def infer_category(cat1: str, cat2: str, name: str) -> str:
 
 
 def discover_cc_csv_urls() -> list[str]:
-    """優先鎖定消委會繁體中文開放數據 CSV"""
     discovered = [
         "https://online-price-watch.consumer.org.hk/opw/opendata/pricewatch_zh-Hant.csv",
     ]
@@ -281,7 +271,6 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
         if not name or not supermarket or not raw_price:
             continue
 
-        # 使用智慧單價解析（自動拆解 $100/3件 等多件優惠）
         price_val = extract_unit_price(raw_price, promo)
         if not price_val or price_val <= 0:
             continue
@@ -318,7 +307,6 @@ def parse_cc_rows_to_catalog(rows: list[dict]) -> list[dict]:
         if existing is None or price_val < existing:
             catalog[group_key]["prices"][target_store] = price_val
 
-    # 清洗每個商品在各超市間的異常離群高價
     for entry in catalog.values():
         entry["prices"] = sanitize_outlier_prices(entry["prices"])
 
@@ -354,15 +342,12 @@ def match_product_to_cc(product: dict, cc_catalog: list[dict]) -> dict | None:
         c_brand = (entry.get("raw_brand") or "").strip()
         c_has_brand = c_brand not in GENERIC_BRANDS
 
-        # 品牌防錯配：若資料庫是通用商品（無品牌），但消委會是特定高價品牌，提高匹配門檻避免張冠李戴
         min_threshold = 0.60
         if not p_has_brand and c_has_brand:
             min_threshold = 0.78
         elif p_has_brand and c_has_brand and normalize_text(p_brand) != normalize_text(c_brand):
-            # 雙方都有明確品牌但品牌不同，直接跳過
             continue
 
-        # 規格防錯配：若商品有重量/容量標示（如 1kg），對方必須有完全一致的單位標示
         c_units = {k for k in entry["keywords"] if re.search(r"\d", k)}
         if p_units:
             if not c_units or not p_units.issubset(c_units):
@@ -403,10 +388,14 @@ def fetch_all_db_products() -> list[dict]:
 
 def run_daily_sync():
     now_iso = datetime.now(timezone.utc).isoformat()
-    print(f"=== 開始執行 FYWdeliver 每日超市格價同步 v5.4 ({now_iso}) ===")
+    print(f"=== 開始執行 FYWdeliver 每日超市格價同步 v5.5 ({now_iso}) ===")
 
     db_products = fetch_all_db_products()
     print(f"從 Supabase 讀取到 {len(db_products)} 件現有商品")
+
+    # 自動偵測資料表實際擁有的欄位，避免寫入不存在的欄位觸發 PGRST204 錯誤
+    valid_columns = set(db_products[0].keys()) if db_products else {"id", "name", "brand", "category", "prices", "updated_at"}
+    print(f"偵測到資料表欄位: {sorted(list(valid_columns))}")
 
     raw_rows = fetch_consumer_council_data()
     if not raw_rows:
@@ -421,7 +410,6 @@ def run_daily_sync():
 
     for prod in db_products:
         old_prices = prod.get("prices") or {}
-        # 先對現有資料庫裡的價格做一次離群值清洗（清掉歷史殘留如惠康 $100 雞翼）
         new_prices = sanitize_outlier_prices(dict(old_prices))
 
         matched_cc_prices = match_product_to_cc(prod, cc_catalog)
@@ -431,21 +419,21 @@ def run_daily_sync():
             for store_key in ["wellcome", "parknshop", "marketplace", "aeon"]:
                 if store_key in matched_cc_prices:
                     new_prices[store_key] = matched_cc_prices[store_key]
-            # 合併新舊價格後再檢查一次離群值
             new_prices = sanitize_outlier_prices(new_prices)
 
         refined_cat = infer_category("", "", f"{prod.get('brand', '')} {prod['name']}")
 
         if new_prices != old_prices or refined_cat != prod.get("category"):
-            print(f"[更新] {prod['name']}: {old_prices} -> {new_prices}")
-            updated_records.append({
+            record = {
                 "id": prod["id"],
                 "name": prod["name"],
-                "brand": prod.get("brand"),
                 "category": refined_cat,
                 "prices": new_prices,
                 "updated_at": now_iso,
-            })
+            }
+            if "brand" in valid_columns:
+                record["brand"] = prod.get("brand")
+            updated_records.append(record)
 
     if updated_records:
         batch_size = 100
@@ -453,21 +441,23 @@ def run_daily_sync():
             batch = updated_records[i : i + batch_size]
             supabase.table("products").upsert(batch).execute()
 
-    # 自動把消委會中尚未收錄的新商品匯入 Supabase（不傳入 id，由資料庫 Identity 自動遞增）
+    # 自動把消委會中尚未收錄的新商品匯入 Supabase（僅寫入資料表確認存在的欄位）
     existing_norm_names = {normalize_text(p.get("name", "")) for p in db_products}
     new_cc_items = []
     for entry in cc_catalog:
         if len(entry["prices"]) >= 2 and entry["norm_title"] not in existing_norm_names:
             existing_norm_names.add(entry["norm_title"])
-            new_cc_items.append({
+            item = {
                 "name": entry["title"],
-                "brand": entry["brand"],
                 "category": entry["category"],
-                "sub_category": entry["sub_category"],
-                "image_url": None,
                 "prices": entry["prices"],
                 "updated_at": now_iso,
-            })
+            }
+            if "brand" in valid_columns:
+                item["brand"] = entry["brand"]
+            if "sub_category" in valid_columns:
+                item["sub_category"] = entry["sub_category"]
+            new_cc_items.append(item)
 
     if new_cc_items:
         for i in range(0, len(new_cc_items), 100):
